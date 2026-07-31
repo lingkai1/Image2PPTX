@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+# Conversion artifacts produced by the svg2pptx skill (per-run outputs)
+*.pptx
+*.pptx.trace
+*--keep-work/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
