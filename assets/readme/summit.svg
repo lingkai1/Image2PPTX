@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFF5E7"/>
+  <circle id="sun" cx="982" cy="260" r="146" fill="#FA4820"/>
+  <text x="78" y="105" font-family="Arial" font-weight="700" text-anchor="start" font-size="32" fill="#2449EB">SUMMIT   /   2026</text>
+  <text id="title" x="72" y="268" font-family="PingFang SC" font-weight="700" text-anchor="start" font-size="108" fill="#131C36">产品设计峰会</text>
+  <text x="80" y="359" font-family="PingFang SC" font-weight="400" text-anchor="start" font-size="40" fill="#131C36">杭州    ·    10 月 24 日</text>
+  <path id="ridge" d="M0 620 C290 610 360 460 572 490 C740 506 872 296 1070 367 Q1180 404 1280 345 L1280 720 H0 Z" fill="#729AFF"/>
+  <path id="hills" d="M0 515 C356 345 540 670 802 528 S1110 389 1280 480 V720 H0 Z" fill="#214CFA"/>
+  <path id="valley" d="M0 620 C296 502 424 558 652 613 S1028 540 1280 517 V720 H0 Z" fill="#1025AD"/>
+</svg>
