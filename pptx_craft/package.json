@@ -1,6 +1,6 @@
 {
   "name": "pptx_craft",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "Single-slide PPTX craft plugin for DeepSeek Harness (Seedream 5.5 general & Huawei-style slide generation + semantic SVG + native editable PPTX).",
   "type": "module",
   "icon": "./icon.svg",

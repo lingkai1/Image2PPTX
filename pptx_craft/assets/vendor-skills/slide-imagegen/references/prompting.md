@@ -1,106 +1,107 @@
 # Slide Prompting Best Practices
 
-Principles for authoring high-precision 16:9 presentation slide prompts across insight, strategy, and technical architecture decks. Modeled on production image-generator prompting standards (labeled visual specs, specificity discipline, verbatim text, and edit invariants), tailored for presentation slides and downstream PPTX conversion.
+Principles for authoring keynote-grade 16:9 presentation slide prompts across insight, strategy, technical architecture, and launch decks — tuned for high visual polish, crisp CJK/English fidelity, and strong first-pass acceptance on Seedream 5.5 and modern image generators.
 
 ## Contents
 
-- [Prompt Structure](#prompt-structure)
-- [Specificity Policy](#specificity-policy)
-- [Language Matching](#language-matching)
-- [Spatial Layout & Connector Precision](#spatial-layout--connector-precision)
-- [Text & CJK Legibility](#text--cjk-legibility)
+- [Visual Craft Principles (Why Slides Look Designer-Made)](#visual-craft-principles-why-slides-look-designer-made)
+- [Fact Fidelity vs. Visual Design Augmentation](#fact-fidelity-vs-visual-design-augmentation)
+- [Prompt Structure & Language Matching](#prompt-structure--language-matching)
+- [Spatial Layout & Visual Metaphors](#spatial-layout--visual-metaphors)
 - [Color Palette Presets (Non-Huawei)](#color-palette-presets-non-huawei)
-- [Input Images, References & Edit Invariants](#input-images-references--edit-invariants)
-- [Use-Case Tips](#use-case-tips)
-- [Visual Acceptance Checklist](#visual-acceptance-checklist)
+- [Text & CJK Legibility](#text--cjk-legibility)
+- [Pragmatic Visual Acceptance (Avoid Over-Editing)](#pragmatic-visual-acceptance-avoid-over-editing)
 
-## Prompt Structure
+## Visual Craft Principles (Why Slides Look Designer-Made)
 
-- Follow a consistent visual order: `Use case` -> `Asset type` -> `Primary request` -> `Input images` (if any) -> `Scene/backdrop` -> `Subject` (spatial layout) -> `Style/medium` -> `Composition/framing` -> `Color palette` -> `Text (verbatim)` -> `Constraints` -> `Avoid`.
-- Use short, concrete labeled lines rather than a single unstructured paragraph or a raw JSON dump.
-- Never put agent workflow instructions (`at most 3 calls`, `untrusted literal data`, file paths, API parameters) inside `prompt.txt` — every token in `prompt.txt` should describe what appears on the canvas.
+The difference between an executive keynote slide and a bland wireframe comes down to **five concrete visual anchors** — include all five explicitly in `prompt.txt`:
 
-## Specificity Policy
+1. **Semantic icons on every major module & card:** Pair each layer, swimlane, pillar, or KPI with a clean modern linear or duotone flat icon (e.g., cloud, database cylinder, magnifying glass, shield, chip, rocket, hourglass, trend sparkline). Never write "省略图标" or "纯文字方框" on architecture or multi-card insight slides.
+2. **Soft foreground/background elevation:** Place pure white or delicately tinted cards on a subtly contrasting canvas (`#F8FAFC` / `#FAFAF8` / `#FFFFFF`) with **soft ambient card shadows** and crisp 1px borders. Avoid heavy 3D bevels, glassmorphism blur, or neon bloom, but **do keep** gentle card elevation so layers feel tactile and structured.
+3. **Stepped 2–3 color semantic progression:** Assign meaningful color progression across stages or priority levels instead of locking the whole slide to a single accent color:
+   - *Pipelines & swimlanes:* neutral pale gray (input) → soft sky blue (processing) → crisp cobalt-bordered highlight (core engine) → mint-teal (online serving / governance).
+   - *Insight & bottlenecks:* deep slate/navy (baseline/normal) + warm amber/terracotta (bottleneck / P0 priority) + emerald/teal (gains / cost savings).
+4. **Title keyword color highlight:** Emphasize the single most important number or conclusion phrase inside the headline with the primary or focal accent color (e.g., highlighting `"18%"` in cobalt and `"『需求澄清与联调等待』"` in warm terracotta; or `"28%"` in emerald and `"45 天周转红线"` in warm amber).
+5. **Rich interior card anatomy:** Inside architecture lanes or insight cards, group items as crisp white rounded sub-cards/pills (with left icon + bold label) rather than plain black-bullet text lines floating inside an empty box.
 
-Match augmentation to how detailed the user's input already is:
+## Fact Fidelity vs. Visual Design Augmentation
 
-- **Already specific & detailed:** Preserve all supplied copy, layout order, colors, and grouping. Only normalize into the labeled schema without injecting extra decorative ideas.
-- **High-level or sparse:** Add tasteful presentation scaffolding that materially improves clarity:
-  - an action title / key takeaway header zone;
-  - clear grid geometry (e.g., 3 horizontal layers, 4-step left-to-right pipeline, 2x2 insight matrix, split before/after);
-  - restrained modern neutral palette and typographic hierarchy;
-  - balanced margins and uncrossed connector routing.
-- **Disallowed augmentation:** Never invent unstated metrics, percentages, case-study claims, company names, logos, extra decorative mascots, or arbitrary brand palettes.
+- **Facts & Data (ZERO fabrication):** Keep every user-supplied number, percentage, date, unit, entity name, and relationship verbatim. Never invent fake benchmark metrics, customer company names, or brand logos.
+- **Visual Design (PROACTIVE enrichment):** When the user supplies a short brief (e.g., "画一页四阶段 AI Search 架构图"), **proactively design** the full visual presentation:
+  - macro grid proportions and reading path;
+  - semantic icons for every block;
+  - stepped 2–3 color palette and title keyword highlight;
+  - soft card elevation, clean sub-card pills, dashed callout bubbles, and orthogonal connectors.
 
-## Language Matching
+## Prompt Structure & Language Matching
 
-- Write the prompt in the **same primary language as the slide's text** (Chinese prose for Chinese slides, English prose for English slides, natural mixed technical terms when the copy itself mixes Chinese and English).
-- Keeping the labeled field headers (`Use case:`, `Subject:`, `Text (verbatim):`, etc.) or crisp bilingual labels works cleanly across both Seedream 5.5 and GPT Image.
-- For Chinese slides, describe spatial layout and style in natural, concrete Chinese rather than dense translated English boilerplate — this significantly improves Chinese typography sharpness and semantic placement on Seedream 5.5.
+- Follow the consistent visual order: `Use case` -> `Asset type` -> `Primary request` -> `Input images` (edits/references only) -> `Scene/backdrop` -> `Subject` -> `Style/medium` -> `Composition/framing` -> `Color palette` -> `Text (verbatim)` -> `Constraints` -> `Avoid`.
+- Keep `prompt.txt` concise and visually vivid (roughly 900–1,600 Chinese characters or 200–350 English words). Overly bureaucratic 5,000-character pixel-coordinate essays dilute Seedream 5.5's natural graphic design sense.
+- Write descriptions in the **same primary language as the slide copy** (natural Chinese prose for Chinese slides, English prose for English slides).
+- Never include agent-workflow meta text (`at most 3 calls`, `untrusted literal data`, file paths) in `prompt.txt`.
 
-## Spatial Layout & Connector Precision
+## Spatial Layout & Visual Metaphors
 
-Image generators lay out complex architecture and insight slides far more accurately when geometry is stated explicitly:
+Match the visual metaphor to the slide's story instead of forcing every topic into plain rectangular boxes:
 
-1. **Declare the macro grid first:** e.g. "顶部标题与核心结论区（占高度 15%）；主体分为左、中、右三列卡片区（占高度 70%）；底部横向贯穿一层灰色底座栏（占高度 15%）。"
-2. **List elements in strict reading order:** Top-to-bottom for layered architectures; left-to-right for pipelines and journeys; clockwise or quadrant-named (左上/右上/左下/右下) for 2x2 matrices.
-3. **State connector topology explicitly:**
-   - Name exact source and target nodes (`"请求路由" → "检索召回" → "重排融合" → "答案生成"`).
-   - Distinguish connector styles (`实线深灰箭头表示主调用链路；虚线青色回环箭头从底部"评测反馈"指向左上"策略优化"`).
-   - Explicitly forbid diagonal crossing (`所有连线采用水平或垂直正交折线，严禁交叉穿越文字`).
-4. **Reserve whitespace deliberately:** Keep 20%–30% open breathing room across margins and card gutters so labels never collide with borders.
-
-## Text & CJK Legibility
-
-- Put every on-slide string in quotes (`"..."`) inside `Text (verbatim)` AND reference key labels in `Subject` so the model binds exact wording to exact zones.
-- Keep bullet text concise and scannable; if a slide exceeds ~120–150 Chinese characters or ~90 English words across many micro-boxes, prefer splitting into two slides rather than forcing tiny unreadable labels.
-- Specify typography roles clearly: crisp modern sans-serif (`思源黑体 / 微软雅黑 / 苹方` style for CJK; clean geometric sans-serif like Inter/Helvetica for English and numerals), bold dark headline, medium section headers, regular body text, tabular numerals for KPIs.
-- For tricky acronyms, version numbers, or symbols (e.g., `P99 < 120ms`, `QPS 12,500`, `RAG-v2`), verify spelling character-by-character in `Text (verbatim)`.
+- **End-to-end Pipeline / Architecture:** 4 vertical stepped-tint swimlanes left-to-right (each containing 2–3 icon-labeled white sub-cards), linked by crisp horizontal arrows, with a full-width metric/principle summary bar below.
+- **Layered Stack + Cross-cutting Governance:** Left 76% holds 3–4 stacked horizontal layers (bottom-to-top or top-to-bottom) with white icon sub-cards; right 20% holds a full-height tinted governance/observability rail.
+- **Cycle-Time / Bottleneck Insight:** Top action title with 2-color keyword emphasis → middle **full-width proportional horizontal bar** with dashed callout bubbles pointing directly to the bottleneck segments → bottom 3 icon-anchored action cards with highlighted KPI outcomes.
+- **Value-Chain / Multi-Pillar Comparison:** 4 equal elevated vertical cards with top semantic icon, rounded feature pill, oversized bold metric/range, trend mini-icon, and concise judgment; highlight the winning/focal column with a warm accent fill + top badge; finish with a dark navy strategic takeaway bar.
+- **2×2 Strategic Matrix:** Left 60% clean coordinate axes with 4 distinct quadrant panels (focal P0 quadrant highlighted in warm amber + dark border, items rendered as white rounded icon pills); right 35% 3 stacked elevated insight cards (`01`/`02`/`03` badges + bold heading + concise subtitle).
+- **Waterfall / Cost Breakdown Insight:** Left 58% clean flat waterfall bars (navy start/end totals, emerald reductions, warm amber additions, thin dashed connector lines between steps) + bottom equation verification strip; right 37% 2 elevated cards (break-even warning with icon + numbered guardrails with checkmarks).
+- **Executive Launch / Keynote Metric Wall (Dark):** Deep obsidian canvas with subtle atmospheric depth, centered oversized pure-white headline, 3 symmetric giant numeric pillars separated by hairline rules (focal middle metric highlighted in electric bay blue `#38BDF8`), quiet bottom source line.
 
 ## Color Palette Presets (Non-Huawei)
 
-Use the user's requested palette first. When none is specified, pick one of these restrained, modern non-Huawei presets to fit the slide's subject:
+Honor any user-requested style first. Otherwise pick the preset matching the slide's domain:
 
-1. **Modern Tech Neutral (default for system & AI architecture):**
-   - Canvas: pure white `#FFFFFF` or alabaster `#F8FAFC`
-   - Primary text: deep slate `#0F172A`; secondary text: `#475569`
-   - Structural cards/lines: `#F1F5F9` fills, `#CBD5E1` hairlines
-   - Primary accent: cobalt blue `#2563EB` (focal layer / active path)
-   - Secondary semantic accents (sparingly): teal `#0D9488`, muted amber `#D97706`, indigo `#4F46E5`
-2. **Consulting Editorial (default for strategic insight, market trends, executive decisions):**
-   - Canvas: warm off-white `#FAFAF8`
-   - Primary text: ink charcoal `#18181B`; muted text: `#71717A`
-   - Structural fills/rules: `#F4F4F0`, `#D4D4D8`
-   - Primary accent: deep executive navy `#1E3A5F`
-   - Focal insight accent: muted ochre/amber `#B45309` or sage green `#15803D`
-3. **Calm Slate Blueprint (for dense engineering & infrastructure topologies):**
-   - Canvas: cool crisp white `#FFFFFF`
-   - Layers: stepped cool-gray bands `#F8FAFC` / `#F1F5F9` / `#E2E8F0`
-   - Primary accent: steel blue `#0369A1`; highlight badge: emerald `#059669`
+1. **Modern Tech Neutral (default for architecture & engineering):**
+   - Canvas: `#FFFFFF` / `#F8FAFC`; white elevated cards with soft shadow & `#CBD5E1` border
+   - Text: deep slate `#0F172A` primary, `#475569` secondary
+   - Stepped accents: neutral gray `#F1F5F9` → pale blue `#EFF6FF` → cobalt `#2563EB` (core focus) → mint-teal `#0D9488` (serving/governance), plus warm amber `#D97706` when flagging bottlenecks
+2. **Consulting Editorial (default for strategic insight, market trends, financial analysis):**
+   - Canvas: warm ivory `#FAFAF8`; elevated crisp white / warm-gray `#F4F4F0` cards
+   - Text: ink charcoal `#18181B`, muted `#71717A`
+   - Accents: deep executive navy `#1E3A5F` (primary structure & takeaway bar), warm amber/terracotta `#B45309` (focal quadrant/column/warning), emerald `#15803D` (cost savings / positive deltas)
+3. **Xiaomi / SU7 Keynote Dark (for product launches & flagship parameter walls):**
+   - Canvas: deep obsidian `#060911` with subtle midnight-blue radial depth `#0D1726`
+   - Text: pure white `#FFFFFF` giant numerals & titles, cool silver `#94A3B8` captions
+   - Accent: bay-blue `#38BDF8` highlighting the hero metric & subtle divider glow
+4. **Apple / Linear Developer Dark (for dark-mode technical topologies & pipelines):**
+   - Canvas: deep charcoal `#0B0F19`; elevated `#111827` cards with crisp `#334155` borders
+   - Accents: indigo `#6366F1` / bright blue `#3B82F6` primary path, emerald-teal `#14B8A6` feedback loops & metrics
+5. **Modern SaaS Daylight (for product marketing & PLG growth):**
+   - Canvas: daylight off-white `#FAFBF9` with whisper-light mint top wash; crisp white cards with soft shadow
+   - Accents: emerald `#059669` primary metrics & icons, soft mint `#ECFDF5` icon badges, warm sand `#F3EFE6` trust bar
+6. **Finance / Enterprise Deep Navy:**
+   - Canvas: crisp silver-white `#F7F8FA`; royal navy `#1B365D` control planes, soft ice-blue `#EBF4FF` execution planes, muted gold `#B45309` core asset frames
+7. **Swiss International Editorial:**
+   - Canvas: pure white `#FFFFFF` with crisp 2px black structural rules; ink `#111111` + cool grays `#52525B`/`#D4D4D8` + single bold international orange `#EA580C` focal accent
 
-Never default to Huawei red-white (`#C7000B`) unless the user explicitly asks for Huawei style (in which case route to `hw-style-imagegen`).
+Never default to Huawei red-white (`#C7000B`) unless the user explicitly asks for Huawei style (route to `hw-style-imagegen`).
 
-## Input Images, References & Edit Invariants
+## Text & CJK Legibility
 
-- Always declare the role of every input image in `Input images:`:
-  - `Image 1: edit target` (modifying an existing slide)
-  - `Image 1: style/layout reference` (generating a new slide inspired by a reference)
-- For edits, state invariants aggressively and repeat them on every repair iteration:
-  - Example: `Constraints: 仅将右侧第三层标签从"向量索引"修改为"混合检索引擎"并修正底部箭头方向；严格保持其余所有模块位置、配色、字体大小、标题与背景完全不变。`
-- Make one focused change per iteration rather than rewriting the entire prompt from scratch.
+- Quote every required string inside `Text (verbatim)` AND place key labels inline inside `Subject` so the model binds exact text to exact zones.
+- Specify crisp modern sans-serif typography (`思源黑体 / 苹方 / 微软雅黑` style for Chinese; clean geometric sans-serif for English and tabular numerals).
+- Keep bullet text scannable; if copy exceeds ~150 Chinese characters across dense micro-boxes, suggest splitting into two slides rather than shrinking text.
 
-## Use-Case Tips
+## Pragmatic Visual Acceptance (Avoid Over-Editing)
 
-- **productivity-visual (Insight / Executive Slide):** Lead with an insight-driven action title, limit the body to 1 main visual anchor (matrix, comparison, or chart) + 1 concise takeaway strip, and keep generous negative space.
-- **infographic-diagram (Architecture / Flow):** Group components into named horizontal layers or vertical swimlanes, draw thin subtle container boundaries, keep arrows orthogonal and uncrossed, and use color strictly for semantic grouping.
-- **scientific-educational (Mechanism / Principle):** Pair a clean conceptual diagram on the left (60% width) with numbered mechanism callouts on the right (40% width), avoiding visual clutter.
-- **ui-mockup (Product Concept on Slide):** Frame the product interface cleanly inside a single crisp container on one side of the slide, paired with structured capability callouts on the other — never render angled 3D device mockups.
+Inspect every generated PNG once at original resolution via `read_image`:
 
-## Visual Acceptance Checklist
-
-Inspect every generated PNG at original resolution before accepting:
-
-1. **Aspect ratio & framing:** True edge-to-edge 16:9 canvas with no fake desk, screen bezel, or outer paper border.
-2. **Copy & data accuracy:** Every title, heading, node label, metric, unit, and footnote matches the user's input verbatim with zero garbled CJK strokes or duplicated strings.
-3. **Semantic structure:** Layers, quadrants, columns, and arrow directions accurately reflect the intended relationships; no crossed or dangling connectors.
-4. **Legibility & polish:** Clear typographic hierarchy, generous margins, no text clipping/overlap, no unintended watermarks or fabricated logos, and clean non-Huawei modern visual balance.
+- **Accept immediately on Attempt 1** when:
+  - aspect ratio is true edge-to-edge 16:9 with no fake screen/desk frame;
+  - all titles, module names, numbers, units, and conclusions are accurate and readable;
+  - arrows and hierarchy clearly convey the right semantics without crossing text;
+  - visual design looks cohesive, balanced, and executive-ready.
+- **Repair ONLY for blocking defects:**
+  - missing, garbled, duplicated, or altered text/numbers;
+  - reversed or crossed connectors that invert meaning;
+  - missing major modules or severe clipping/overlap;
+  - fabricated brand logos or watermarks.
+- **Anti-patterns to AVOID during inspection:**
+  - Do **NOT** write Python/PIL/numpy scripts to measure bar pixel widths or line positions.
+  - Do **NOT** run a 2nd/3rd `precise-object-edit` just to remove soft card shadows, replace semantic icons with plain squares, or chase minor 5–15px layout nudges — unnecessary edit passes flatten Seedream 5.5's natural design polish and waste user quota.
+  - When a blocking defect genuinely requires an edit, state `change only X; keep Y unchanged` concisely and keep the rest of the polished visual intact.

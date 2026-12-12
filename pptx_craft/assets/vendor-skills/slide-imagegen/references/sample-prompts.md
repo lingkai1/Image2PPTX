@@ -1,110 +1,125 @@
-# Sample Slide Prompts
+# Sample Slide Prompts (Keynote-Grade Benchmarks)
 
-Reference prompt recipes following the `slide-imagegen` labeled schema. Treat these as structural starting points, not rigid templates — adapt detail level to the user's specificity policy and match the prompt language to the slide's primary copy.
+Proven high-craft prompt recipes verified on Seedream 5.5 across architecture, strategic insight, data breakdown, and launch slides. Notice how each recipe stays crisp (~1,200–1,600 chars) while explicitly specifying **semantic icons**, **soft card elevation**, **2–3 stepped semantic colors**, **title keyword highlight**, and **strong visual metaphors**.
 
-## 1. Layered System Architecture (`infographic-diagram`, Chinese)
-
-```text
-Use case: infographic-diagram
-Asset type: 16:9 演示页图片（企业级 AI Agent 平台分层技术架构图）
-Primary request: 绘制一页标题为"企业级 Agent 平台四层参考架构"的 16:9 现代科技风架构演示页，清晰呈现自顶向下的四层能力栈与右侧贯穿治理体系。
-Scene/backdrop: 铺满整张画布的纯白与极浅冷灰（#FFFFFF / #F8FAFC）干净演示底版，四周留有均匀页边距。
-Subject:
-- 顶部标题区：左上角粗体深灰主标题"企业级 Agent 平台四层参考架构"，下方一行精炼副标题"解耦模型底座与业务编排，实现可观测、可治理的规模化落地"。
-- 主体左侧（占宽度 78%），自上而下排列 4 个等宽圆角浅色分层容器，层间以简洁向下的实线箭头连接：
-  1. 第一层（浅蓝高亮边框）：标题"交互与场景层"，内含 3 个并排白色子模块卡片："对话工作台"、"IDE / CLI 嵌入"、"业务系统 API 网关"。
-  2. 第二层（深钴蓝重点层）：标题"编排与记忆层"，内含 4 个并排卡片："任务规划器"、"工具路由与沙箱"、"工作流状态机"、"长短期记忆库"。
-  3. 第三层（浅灰结构层）：标题"知识与数据连接层"，内含 3 个并排卡片："混合检索引擎"、"企业权限同步"、"结构化 SQL / MCP 连接器"。
-  4. 第四层（深石板灰底座层）：标题"模型与算力路由层"，内含 3 个并排卡片："多模型统一网关"、"推理缓存与降级"、"私有化 GPU 算力池"。
-- 主体右侧（占宽度 18%），一条纵向贯穿四层的青绿色淡底侧边栏，标题"安全与可观测底座"，自上而下列出 4 项："身份与 RBAC"、"敏感数据脱敏"、"全链路 Trace"、"效果评测闭环"。
-- 底部一条极简浅灰结论条："核心架构原则：模型可插拔 · 工具强隔离 · 过程全可追溯"。
-Style/medium: 现代科技企业级扁平矢量风演示幻灯片，线条克制、圆角轻柔（8px）、极简无冗余装饰，无烟雾光效与 3D 立体阴影。
-Composition/framing: 16:9 横版满幅幻灯片（2048x1152），严格对齐的网格排版、充足留白、正交无交叉连线。
-Color palette: 现代中性科技配色：纯白 #FFFFFF 画布，深石板灰 #0F172A 主文字，次级灰 #475569，结构浅灰 #F1F5F9 与细边框 #CBD5E1，钴蓝 #2563EB 强调核心编排层，青绿 #0D9488 强调右侧治理底座。
-Text (verbatim): "企业级 Agent 平台四层参考架构", "解耦模型底座与业务编排，实现可观测、可治理的规模化落地", "交互与场景层", "对话工作台", "IDE / CLI 嵌入", "业务系统 API 网关", "编排与记忆层", "任务规划器", "工具路由与沙箱", "工作流状态机", "长短期记忆库", "知识与数据连接层", "混合检索引擎", "企业权限同步", "结构化 SQL / MCP 连接器", "模型与算力路由层", "多模型统一网关", "推理缓存与降级", "私有化 GPU 算力池", "安全与可观测底座", "身份与 RBAC", "敏感数据脱敏", "全链路 Trace", "效果评测闭环", "核心架构原则：模型可插拔 · 工具强隔离 · 过程全可追溯"
-Constraints: 所有中文与英文缩写必须逐字准确、笔画清晰、无缺字错字与重叠裁切；保持严格 16:9 满幅页面，不要画出电脑屏幕或投影幕布外框。
-Avoid: 水印、伪造公司 Logo、玻璃拟态、霓虹发光、3D 渐变图标、伪文字、斜向交叉箭头、杂乱背景纹理。
-```
-
-## 2. Strategic Insight 2x2 Matrix (`productivity-visual`, Chinese)
-
-```text
-Use case: productivity-visual
-Asset type: 16:9 演示页图片（战略洞察二乘二象限分析页）
-Primary request: 绘制一页标题为"AI 自动化落地的四象限优先级洞察"的 16:9 咨询风战略洞察幻灯片，左侧为 2x2 象限图，右侧为关键判断与落地建议。
-Scene/backdrop: 暖浅白（#FAFAF8）高级咨询报告底版，干净无纹理，留白充足。
-Subject:
-- 顶部洞察标题区：主标题"AI 自动化落地的四象限优先级洞察"，副标题"优先切入『高频重复 + 容错可控』场景，避开高风险长尾深水区"。
-- 左侧主体（占宽度 62%）：标准 2x2 坐标象限图，纵轴由下至上标"业务价值与降本杠杆（低 → 高）"，横轴由左至右标"任务容错率与标准化程度（低 → 高）"：
-  - 右上角（重点高亮象限，淡暖琥珀底与深海军蓝边框）：角标"P0 立即规模化"，卡片项："代码审查辅助"、"客服工单分流"、"研报初稿摘要"。
-  - 左上角（浅蓝灰底）：角标"P1 人机协同共建"，卡片项："核心架构设计"、"复杂客诉决策"。
-  - 右下角（极浅灰底）：角标"P2 轻量化脚本"，卡片项："周报格式汇总"、"常规数据搬运"。
-  - 左下角（极浅灰底）：角标"暂缓投入"，卡片项："低频非标审批"。
-- 右侧洞察栏（占宽度 33%）：3 张垂直等高精炼洞察卡片，以深海军蓝数字标号 `01`、`02`、`03`：
-  - `01` "先打穿 P0 闭环"："3 个月内验证 ROI，建立团队信心"
-  - `02` "P1 坚持人在回路"："以 Copilot 形态交付，不追求无人值守"
-  - `03` "建立统一评测基线"："用真实业务集替代主观 Demo 演示"
-Style/medium: 顶级管理咨询风（简洁编辑排版）扁平演示页，极简细线、高级留白、无花哨图表装饰。
-Composition/framing: 16:9 横版满幅幻灯片（2048x1152），左右黄金比例分栏，清晰视觉焦点落在右上 P0 象限。
-Color palette: 咨询编辑风配色：暖白 #FAFAF8 底色，墨炭黑 #18181B 主字，中性灰 #71717A 次字，深海军蓝 #1E3A5F 主色，暖琥珀 #B45309 点亮右上 P0 重点象限，极浅灰 #F4F4F0 辅助区块。
-Text (verbatim): "AI 自动化落地的四象限优先级洞察", "优先切入『高频重复 + 容错可控』场景，避开高风险长尾深水区", "业务价值与降本杠杆（低 → 高）", "任务容错率与标准化程度（低 → 高）", "P0 立即规模化", "代码审查辅助", "客服工单分流", "研报初稿摘要", "P1 人机协同共建", "核心架构设计", "复杂客诉决策", "P2 轻量化脚本", "周报格式汇总", "常规数据搬运", "暂缓投入", "低频非标审批", "01", "先打穿 P0 闭环", "3 个月内验证 ROI，建立团队信心", "02", "P1 坚持人在回路", "以 Copilot 形态交付，不追求无人值守", "03", "建立统一评测基线", "用真实业务集替代主观 Demo 演示"
-Constraints: 逐字准确渲染所有中文与编号，坐标轴箭头方向明确，文字与边框间留足内边距。
-Avoid: 水印、虚构 Logo、花哨渐变、3D 气泡图、杂乱背景、小红书/海报风艺术字、伪文字。
-```
-
-## 3. Data Pipeline / Workflow (`infographic-diagram`, English)
+## 1. Multi-Lane Technical Architecture (`infographic-diagram`, Modern Tech Neutral)
 
 ```text
 Use case: infographic-diagram
-Asset type: 16:9 presentation slide image (end-to-end RAG evaluation pipeline)
-Primary request: Create a clean 16:9 technical workflow slide titled "Closed-Loop RAG Quality Pipeline" showing 5 horizontal stages and a bottom feedback loop.
-Scene/backdrop: Clean alabaster-white (#F8FAFC) edge-to-edge slide canvas with generous outer margins.
+Asset type: 16:9 技术架构演示页（多模态离线采集与混合检索架构）
+Primary request: 绘制一页标题为"多模态 AI Search 离线采集与混合索引架构"的 16:9 现代中性科技风技术架构图，展示从多源采集、多模态解析、双路索引构建到在线召回服务的完整链路。
+Scene/backdrop: 满幅干净纯白（#FFFFFF）演示底版，四周留白舒适。
 Subject:
-- Top header: bold dark-slate title "Closed-Loop RAG Quality Pipeline" and subtitle "Automated retrieval, grounding, and regression gating before production release".
-- Center horizontal workflow (5 equal rounded cards connected left-to-right by crisp solid arrows `->`):
-  1. "1. Ingest & Chunk" — "Semantic split, metadata tags"
-  2. "2. Hybrid Index" — "Dense vector + BM25"
-  3. "3. Retrieve & Rerank" — "Top-50 recall -> Top-5 rerank"
-  4. "4. Grounded Synthesis" — "Inline citations, refusal guard"
-  5. "5. Online Telemetry" — "Latency, faithfulness, user edits"
-- Bottom dashed teal return connector running cleanly beneath all cards from "5. Online Telemetry" back to "1. Ingest & Chunk" labeled "Golden Eval Set & Hard-Negative Replay".
-- Bottom-right subtle summary pill: "Release Gate: Faithfulness >= 95% | P95 <= 1.8s".
-Style/medium: Modern flat technical presentation diagram, crisp geometric sans-serif typography, 1px subtle borders, clean icon glyphs.
-Composition/framing: 16:9 landscape full-bleed slide (2048x1152), balanced horizontal rhythm, zero crossed connectors.
-Color palette: White #FFFFFF cards on #F8FAFC canvas, slate #0F172A text, cobalt #2563EB step numbers and active arrows, teal #0D9488 feedback loop.
-Text (verbatim): "Closed-Loop RAG Quality Pipeline", "Automated retrieval, grounding, and regression gating before production release", "1. Ingest & Chunk", "Semantic split, metadata tags", "2. Hybrid Index", "Dense vector + BM25", "3. Retrieve & Rerank", "Top-50 recall -> Top-5 rerank", "4. Grounded Synthesis", "Inline citations, refusal guard", "5. Online Telemetry", "Latency, faithfulness, user edits", "Golden Eval Set & Hard-Negative Replay", "Release Gate: Faithfulness >= 95% | P95 <= 1.8s"
-Constraints: Render every label and metric verbatim; keep connector arrowheads unambiguous; maintain clean breathing room around all text.
-Avoid: Watermarks, fabricated brand logos, 3D extruded boxes, glossy shadows, dark-mode neon effects, browser frames, pseudo-text.
+- 顶部居中标题区：粗体深石板灰主标题"多模态 AI Search 离线采集与混合索引架构"，副标题"统一解析文本、PDF、表格与图文，构建低延迟语义+关键词双路索引"。
+- 主体从左到右分为 4 个清晰垂直泳道卡片（采用「浅灰 → 浅蓝 → 钴蓝高亮边框 → 淡青绿」递进色阶，泳道顶部各配一枚精致线性图标与编号），泳道间以水平正交钴蓝实线箭头顺次连接：
+  1. 泳道一（浅灰底）：标题"1. 多源数据接入"，内含 3 张带柔和微阴影的纯白圆角子卡片，每卡左侧配精致语义双色小图标："网页爬虫集群"、"企业文档库（PDF/PPT）"、"结构化业务 DB"。
+  2. 泳道二（浅蓝底）：标题"2. 多模态解析管线"，3 张带语义小图标的纯白子卡片："版面还原与 OCR"、"图表语义抽取"、"智能语义切块（Chunking）"。
+  3. 泳道三（钴蓝高亮边框）：标题"3. 双路索引构建"，上下两个带图标的纯白核心块："稠密向量 Embedding 索引" 与 "BM25 倒排 + 元数据索引"，底部水平分隔线下配循环图标标注"增量变更 CDC 同步"。
+  4. 泳道四（淡青绿底）：标题"4. 在线召回服务"，3 张带青绿语义图标的纯白子卡片："多路混合召回"、"Cross-Encoder 精排"、"来源溯源与权限过滤"。
+- 底部一条圆角浅灰指标总结栏，核心数字用蓝/青绿加粗高亮："规模能力：日均处理 500 万文档 · 增量索引生效延迟 < 30 秒 · 召回 Recall@10 达 94.6%"。
+Style/medium: 设计师精修级现代扁平矢量技术架构页，每张子卡片带极轻柔和弥散阴影与精致语义图标，字迹锐利清晰。
+Composition/framing: 16:9 横版满幅幻灯片（2048x1152），从左到右清晰单向流水线，四列等高对齐，零交叉连线。
+Color palette: 纯白 #FFFFFF 画布，深石板灰 #0F172A 主字，结构浅灰 #F8FAFC / #E2E8F0，浅蓝 #EFF6FF 与钴蓝 #2563EB 核心索引泳道，淡青绿 #ECFDF5 与青绿 #0D9488 在线服务泳道。
+Text (verbatim): "多模态 AI Search 离线采集与混合索引架构", "统一解析文本、PDF、表格与图文，构建低延迟语义+关键词双路索引", "1. 多源数据接入", "网页爬虫集群", "企业文档库（PDF/PPT）", "结构化业务 DB", "2. 多模态解析管线", "版面还原与 OCR", "图表语义抽取", "智能语义切块（Chunking）", "3. 双路索引构建", "稠密向量 Embedding 索引", "BM25 倒排 + 元数据索引", "增量变更 CDC 同步", "4. 在线召回服务", "多路混合召回", "Cross-Encoder 精排", "来源溯源与权限过滤", "规模能力：日均处理 500 万文档 · 增量索引生效延迟 < 30 秒 · 召回 Recall@10 达 94.6%"
+Constraints: 所有中英文术语与数字指标逐字精确无错漏，满幅 16:9 页面无外框。
+Avoid: 水印、虚构 Logo、玻璃拟态、3D 立体柱、杂乱线条交叉、伪文字、无图标的干瘪纯文字线框。
 ```
 
-## 4. Before-vs-After Architectural Evolution (`productivity-visual`, Chinese)
+## 2. Bottleneck Insight with Proportional Bar + Callout Bubbles (`productivity-visual`, Modern Tech)
 
 ```text
 Use case: productivity-visual
-Asset type: 16:9 演示页图片（架构演进前后对比洞察页）
-Primary request: 绘制一页标题为"从紧耦合单体到事件驱动中台：核心架构演进对比"的 16:9 左右对比演示页，突出演进前痛点与演进后收益。
-Scene/backdrop: 纯白（#FFFFFF）干净演示底版，居中以一条轻盈过渡箭头分隔左右两栏。
+Asset type: 16:9 演示页图片（研发端到端周期耗时拆解与洞察页）
+Primary request: 绘制一页标题为"编码仅占研发周期 18%，真正吞噬交付速度的是『需求澄清与联调等待』"的 16:9 研发效能洞察幻灯片，上方为横向分段比例甘特条加虚线标注气泡，下方为三张带语义图标的 AI 提效抓手卡片。
+Scene/backdrop: 满幅干净纯白（#FFFFFF）现代演示底版。
 Subject:
-- 顶部标题区：主标题"从紧耦合单体到事件驱动中台：核心架构演进对比"，副标题"通过异步事件总线解耦交易与履约，释放 3.2x 峰值吞吐弹性"。
-- 左栏（淡暖灰卡片底，标题标签"演进前 · 同步直连架构"）：上方绘制简明三节点同步链（"订单服务" -> "库存扣减" -> "物流派单"，标注"同步阻塞"）；下方列出 3 条痛点："大促峰值级联超时"、"跨团队发版强依赖"、"故障恢复耗时 > 40 分钟"。
-- 中央过渡区：单个清晰的水平向右蓝灰粗箭头，上方小字"架构解耦"。
-- 右栏（浅冰蓝高亮边框，标题标签"演进后 · 事件驱动中台"）：上方绘制星型/总线图（"订单服务" -> "统一事件总线" -> 并行分发至"库存服务"、"物流服务"、"风控审计"）；下方列出 3 条实测成果："峰值 QPS 提升 3.2x"、"服务独立发布周交付"、"故障隔离恢复 < 3 分钟"。
-- 底部极简数据注脚："数据来源：核心交易链路压测报告（同等 64C 集群规格）"。
-Style/medium: 现代扁平商务技术对比幻灯片，清晰图解 + 极简要点，视觉重心自然从左向右引导。
-Composition/framing: 16:9 横版满幅幻灯片（2048x1152），对称双栏网格，留白均衡，箭头无交叉。
-Color palette: 现代冷中性风：纯白 #FFFFFF 画布，深炭灰 #0F172A 文字，左栏低饱和暖灰 #F3F4F6 + 柔和警示砖红 #DC2626 仅用于痛点圆点，右栏浅冰蓝 #EFF6FF + 钴蓝 #2563EB 边框 + 翠绿 #059669 仅用于收益指标数字。
-Text (verbatim): "从紧耦合单体到事件驱动中台：核心架构演进对比", "通过异步事件总线解耦交易与履约，释放 3.2x 峰值吞吐弹性", "演进前 · 同步直连架构", "订单服务", "库存扣减", "物流派单", "同步阻塞", "大促峰值级联超时", "跨团队发版强依赖", "故障恢复耗时 > 40 分钟", "架构解耦", "演进后 · 事件驱动中台", "统一事件总线", "库存服务", "物流服务", "风控审计", "峰值 QPS 提升 3.2x", "服务独立发布周交付", "故障隔离恢复 < 3 分钟", "数据来源：核心交易链路压测报告（同等 64C 集群规格）"
-Constraints: 所有文字与数字指标必须逐字精确，左右栏高度与内边距严格对齐。
-Avoid: 水印、虚构品牌 Logo、夸张对比红绿大色块、3D 立体箭头、杂乱背景装饰、伪文字。
+- 顶部洞察标题区：左上配一枚钴蓝圆形柱状图图标，两行大号粗体主标题并对关键词做双色着重高亮——"编码仅占研发周期 18%"（"18%" 钴蓝高亮），第二行"真正吞噬交付速度的是『需求澄清与联调等待』"（『需求澄清与联调等待』砖橙高亮）；下方小灰字副标题"基于 1,200 个真实迭代需求的全链路周期追踪（平均交付周期 14.5 天）"。
+- 中上部核心视觉（小标"研发端到端周期耗时拆解"，右侧标"总平均周期 14.5 天"）：通栏水平 5 段圆角比例甘特条，上方标各段名称、占比与天数，下方挂 3 个简洁虚线标注气泡：
+  1. "需求澄清与评审 28% (4.1天)"（暖琥珀色，下方挂浅橙虚线气泡："瓶颈：需求模糊、频繁变更，导致返工与等待"）
+  2. "方案与架构设计 14% (2.0天)"（中灰）
+  3. "核心编码实现 18% (2.6天)"（钴蓝，下方挂蓝框气泡："现有 AI 工具集中区"）
+  4. "跨端联调与测试等待 31% (4.5天)"（醒目砖橙，下方挂砖红虚线气泡："最大隐形黑洞"）
+  5. "灰度发布与验收 9% (1.3天)"（浅灰）
+- 中下部（小标配火箭图标"三大针对性 AI 提效杠杆"）：3 张等宽纯白圆角卡片（带极轻柔和阴影、左上编号圆徽标 `01/02/03`、右侧精致线性语义图标、底部突出收益数字）：
+  - `01` "需求规格化 Agent" — "自动补全边界条件与验收标准" — 底部暖橙高亮 "澄清返工率下降 55%"
+  - `02` "契约 Mock 与自动化回归" — "接口变更自动生成联调桩与回归用例" — 底部钴蓝高亮 "等待耗时缩短 60%"
+  - `03` "全链路度量看板" — "考核从『代码行数』转向『需求前置时间（Lead Time）』" — 底部深灰加粗 "需求前置时间（Lead Time）↓"
+Style/medium: 设计师精修级现代科技管理洞察幻灯片，横向比例条视觉张力强，卡片带微阴影与清晰图标，留白舒展。
+Composition/framing: 16:9 横版满幅幻灯片（2048x1152），上总下分结构，气泡与条段对齐准确不压字。
+Color palette: 纯白 #FFFFFF 画布，深石板灰 #0F172A 主字，钴蓝 #2563EB 编码与抓手色，暖琥珀 #D97706 与砖橙 #EA580C 标出两大瓶颈，冷灰 #94A3B8 / #E2E8F0 常规阶段。
+Text (verbatim): "编码仅占研发周期 18%，", "真正吞噬交付速度的是『需求澄清与联调等待』", "基于 1,200 个真实迭代需求的全链路周期追踪（平均交付周期 14.5 天）", "研发端到端周期耗时拆解", "总平均周期 14.5 天", "需求澄清与评审", "28% (4.1天)", "方案与架构设计", "14% (2.0天)", "核心编码实现", "18% (2.6天)", "跨端联调与测试等待", "31% (4.5天)", "灰度发布与验收", "9% (1.3天)", "瓶颈：需求模糊、频繁变更，导致返工与等待", "现有 AI 工具集中区", "最大隐形黑洞", "三大针对性 AI 提效杠杆", "01", "需求规格化 Agent", "澄清返工率下降 55%", "02", "契约 Mock 与自动化回归", "等待耗时缩短 60%", "03", "全链路度量看板", "需求前置时间（Lead Time）↓"
+Constraints: 五段比例宽度与 28%/14%/18%/31%/9% 直观匹配，所有文字数字逐字精确。
+Avoid: 水印、虚构 Logo、3D 条形图、杂乱背景、伪文字、无图标的干瘪白框。
 ```
 
-## 5. Targeted Slide Revision (`precise-object-edit`, Chinese)
+## 3. Strategic Value-Chain 4-Column Icon Cards (`productivity-visual`, Consulting Editorial)
 
 ```text
-Use case: precise-object-edit
-Asset type: 16:9 演示页图片局部修订
-Input images: Image 1: edit target (上一版已生成的 16:9 架构演示页)
-Primary request: 仅修正 Image 1 中右侧治理侧边栏的第三项文字，将"链路追踪"修改为"全链路 Trace"，并调大底部结论条字号使其更清晰可读。
-Constraints: 仅修改上述两处指定区域；严格保持 Image 1 中主标题、副标题、左侧四层全部模块位置、配色方案、箭头连接关系与纯白背景完全不变；不新增任何额外元素、图标或文字。
-Avoid: 重绘整页版式、改变配色、移动未提及的卡片、引入水印或模糊字迹。
+Use case: productivity-visual
+Asset type: 16:9 行业价值链利润池迁移洞察页（麦肯锡咨询编辑风）
+Primary request: 绘制一页标题为"AI 产业利润池正从『模型参数竞赛』向『垂直场景工作流』迁移"的 16:9 高端战略洞察演示页，用四列带语义图标与大号毛利数字的卡片呈现上下游价值转移。
+Scene/backdrop: 暖浅白（#FAFAF8）顶级管理咨询报告底版，宽裕留白。
+Subject:
+- 顶部洞察主标题："AI 产业利润池正从『模型参数竞赛』向『垂直场景工作流』迁移"，副标题"基础模型 API 价格年降 75%，真正留存超额利润的是掌握私有数据与执行闭环的应用层"。
+- 主体为横向 4 列等宽圆角卡片（带极轻柔和微阴影，列间以极简细向右箭头衔接表示上游到下游），每列包含「顶部精致线性语义图标 → 粗体层名 → 圆角特征胶囊 → 配迷你柱状图标的超大粗体毛利区间 → 配迷你趋势折线图标的趋势判断」：
+  1. 列一（浅暖灰卡）：芯片图标、"算力基础设施"、胶囊"高资本壁垒"、"55%–65%"、"头部高度集中，二线承压"
+  2. 列二（浅暖灰卡）：神经网络图标、"通用基础模型"、胶囊"急速商品化"、"20%–35%"、"API 价格战加剧，开源追平加速"
+  3. 列三（浅暖灰卡）：节点连接图标、"编排与数据中间件"、胶囊"生态卡位期"、"45%–55%"、"可观测与评测工具成为刚需"
+  4. 列四（淡暖琥珀底 + 暖琥珀粗描边高亮，顶部左上挂深琥珀角标"高增长利润池"）：工作流仪表图标、"垂直行业工作流"、胶囊"强粘性闭环"、暖琥珀超大数字"65%–78%"、"深度嵌入业务系统，替换成本极高"
+- 底部一条深海军蓝（#1E3A5F）通栏圆角战略启示横幅（白字 + 左侧靶心图标）："战略启示：不重复造通用底座，全力押注「领域知识 + 确定性工具链 + 结果交付」"。
+Style/medium: 顶级管理咨询精修版式，图标与数据层次饱满、卡片微阴影细腻、重点列一眼聚焦。
+Composition/framing: 16:9 横版满幅幻灯片（2048x1152），四列等宽严格对齐，底部深蓝横幅稳稳收束。
+Color palette: 暖白 #FAFAF8 画布，墨炭黑 #18181B 主字，浅暖灰 #F4F4F0 常规列，深海军蓝 #1E3A5F 底部战略条与数字，暖琥珀 #B45309 与淡琥珀 #FEF3C7 突出最右侧高增长利润池列。
+Text (verbatim): "AI 产业利润池正从『模型参数竞赛』向『垂直场景工作流』迁移", "基础模型 API 价格年降 75%，真正留存超额利润的是掌握私有数据与执行闭环的应用层", "算力基础设施", "高资本壁垒", "55%–65%", "头部高度集中，二线承压", "通用基础模型", "急速商品化", "20%–35%", "API 价格战加剧，开源追平加速", "编排与数据中间件", "生态卡位期", "45%–55%", "可观测与评测工具成为刚需", "高增长利润池", "垂直行业工作流", "强粘性闭环", "65%–78%", "深度嵌入业务系统，替换成本极高", "战略启示：不重复造通用底座，全力押注「领域知识 + 确定性工具链 + 结果交付」"
+Constraints: 所有区间数字、列标题与战略启示逐字准确无遗漏，对齐工整。
+Avoid: 水印、虚构 Logo、3D 立体柱、廉价装饰插图、伪文字、无图标的空洞表格。
+```
+
+## 4. 2×2 Strategic Matrix with Icon Pills + Elevated Insight Rail (`productivity-visual`, Consulting Editorial)
+
+```text
+Use case: productivity-visual
+Asset type: 16:9 演示页图片（战略洞察 2×2 象限分析页）
+Primary request: 绘制一页标题为"AI 自动化落地的四象限优先级洞察"的 16:9 咨询编辑风战略洞察幻灯片，左侧为带图标胶囊子卡的 2×2 象限图，右侧为三张圆角编号洞察卡片。
+Scene/backdrop: 暖浅白（#FAFAF8）顶级管理咨询报告底版，四周留白充足。
+Subject:
+- 顶部洞察标题区：左上角粗体主标题"AI 自动化落地的四象限优先级洞察"，副标题"优先切入『高频重复 + 容错可控』场景，避开高风险长尾深水区"。
+- 左侧主体（占宽 62%）：清晰深海军蓝 2×2 象限坐标系，纵轴由下至上标注"业务价值与降本杠杆（低 → 高）"，横轴由左至右标注"任务容错率与标准化程度（低 → 高）"；每象限顶部配圆角优先级标签，内部每一项均以**纯白带极轻阴影的圆角胶囊卡 + 左侧精致线性小图标**呈现：
+  - 右上角（重点高亮象限，淡暖琥珀底 + 深海军蓝边框）：角标"P0 立即规模化"，胶囊卡："代码审查辅助"、"客服工单分流"、"研报初稿摘要"。
+  - 左上角（浅蓝灰底）：角标"P1 人机协同共建"，胶囊卡："核心架构设计"、"复杂客诉决策"。
+  - 右下角（极浅灰底）：角标"P2 轻量化脚本"，胶囊卡："周报格式汇总"、"常规数据搬运"。
+  - 左下角（极浅灰底）：角标"暂缓投入"，胶囊卡："低频非标审批"。
+- 右侧洞察栏（占宽 33%）：3 张垂直等高、纯白圆角带柔和微阴影的洞察卡片，每卡左侧深海军蓝圆角编号块 `01` / `02` / `03`，右侧粗体标题 + 一行灰字解读：
+  - "01" "先打穿 P0 闭环" — "3 个月内验证 ROI，建立业务信心"
+  - "02" "P1 坚持人在回路" — "以 Copilot 交付，不盲目无人值守"
+  - "03" "建立真实评测基线" — "用线上任务集替代主观 Demo 演示"
+Style/medium: 顶级管理咨询精修版式，图标胶囊清晰、微阴影自然立体、留白考究。
+Composition/framing: 16:9 横版满幅幻灯片（2048x1152），左右黄金分栏，焦点落在右上 P0 象限。
+Color palette: 暖白 #FAFAF8 画布，墨炭黑 #18181B 主字，中性灰 #71717A 次字，深海军蓝 #1E3A5F 主色，暖琥珀 #B45309 与淡琥珀 #F3D5B5 点亮重点象限，纯白 #FFFFFF 胶囊与洞察卡。
+Text (verbatim): "AI 自动化落地的四象限优先级洞察", "优先切入『高频重复 + 容错可控』场景，避开高风险长尾深水区", "业务价值与降本杠杆（低 → 高）", "任务容错率与标准化程度（低 → 高）", "P0 立即规模化", "代码审查辅助", "客服工单分流", "研报初稿摘要", "P1 人机协同共建", "核心架构设计", "复杂客诉决策", "P2 轻量化脚本", "周报格式汇总", "常规数据搬运", "暂缓投入", "低频非标审批", "01", "先打穿 P0 闭环", "3 个月内验证 ROI，建立业务信心", "02", "P1 坚持人在回路", "以 Copilot 交付，不盲目无人值守", "03", "建立真实评测基线", "用线上任务集替代主观 Demo 演示"
+Constraints: 所有中英文逐字准确无裁切，满幅 16:9 无外框。
+Avoid: 水印、虚构 Logo、3D 气泡图、霓虹渐变、伪文字、纯黑点无卡片列表。
+```
+
+## 5. Dark Keynote Launch Metric Wall (`productivity-visual`, Xiaomi / SU7 Dark Style)
+
+```text
+Use case: productivity-visual
+Asset type: 16:9 发布会核心参数大字营销页（小米 / SU7 科技发布会风格）
+Primary request: 绘制一页标题为"全域端到端智驾平台"的 16:9 暗黑极简科技发布会营销演示页，用极具冲击力的三大核心数字指标展现性能跃升。
+Scene/backdrop: 满幅深邃曜石黑向午夜深蓝极微弱径向过渡（#060911 → #0D1726）纯净暗黑发布会幕布底版。
+Subject:
+- 顶部居中轻量化眉标（细圆角透明描边胶囊）："HYPERDRIVE 2.0 架构发布"。
+- 上半区居中超大粗体纯白主标题："全域端到端智驾平台"，下方银灰精炼副标题："从感知到决策一网贯通，复杂城区通行更像老司机"。
+- 中央主体：三列水平对称超大数字参数墙，列间以极细半透明银白竖线分隔，超大无衬线粗体数字配单位下沉对齐：
+  1. 左列：纯白超大 "508 TOPS" | "双芯澎湃算力" | "全场景冗余备份"
+  2. 中列（主视觉高亮，海湾科技蓝 #38BDF8 带极轻通透科技光感）：超大 "120 ms" | "端到端响应延迟" | "较上一代降低 42%"
+  3. 右列：纯白超大 "99.4%" | "城区无接管通过率" | "覆盖全国 320+ 城市"
+- 底部一条极细银白水平微光线与居中低调标注："数据源自 2026 Q3 内部实车路测基准（累计 1,200 万公里）"。
+Style/medium: 小米 / SU7 旗舰科技发布会极简暗黑美学，超大清晰几何无衬线数字、极致克制留白、冷冽精密科技感。
+Composition/framing: 16:9 横版满幅幻灯片（2048x1152），严格居中对称构图。
+Color palette: 曜石黑 #060911 与午夜深蓝 #0D1726 画布，纯白 #FFFFFF 核心文字，海湾科技蓝 #38BDF8 重点数据高亮，冷静银灰 #94A3B8 辅助说明。
+Text (verbatim): "HYPERDRIVE 2.0 架构发布", "全域端到端智驾平台", "从感知到决策一网贯通，复杂城区通行更像老司机", "508 TOPS", "双芯澎湃算力", "全场景冗余备份", "120 ms", "端到端响应延迟", "较上一代降低 42%", "99.4%", "城区无接管通过率", "覆盖全国 320+ 城市", "数据源自 2026 Q3 内部实车路测基准（累计 1,200 万公里）"
+Constraints: 所有数字、单位与中文逐字准确、边缘锐利清晰；禁止画汽车实物图或虚构车企 Logo；满幅 16:9 无外框。
+Avoid: 水印、虚构品牌 Logo、廉价赛博朋克霓虹、杂乱光斑、3D 立体字、伪文字。
 ```
