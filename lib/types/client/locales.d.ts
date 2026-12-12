@@ -1,0 +1,75 @@
+import type { SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives/client';
+/** Locale namespace registered by the pptx_craft client plugin. */
+export declare const NS = "pptxCraft";
+/** English copy (source of dictionary keys). */
+export declare const en: {
+    readonly studioEyebrow: "KEYNOTE STUDIO · SEEDREAM 5.5";
+    readonly studioTitle: "PPTX Craft Visual Engine";
+    readonly studioSubtitle: "Configure the 0-to-1 Seedream 5.5 rendering pipeline and encrypted credential vault.";
+    readonly statusChecking: "Checking credentials…";
+    readonly statusReady: "0→1 Engine Ready";
+    readonly statusNeedsKey: "API Key Required for 0→1";
+    readonly statusOfflineAvailable: "Image → PPTX ready offline";
+    readonly stepChannelNum: "01";
+    readonly stepChannelTitle: "Generation Channel";
+    readonly stepChannelDesc: "Choose how PPTX Craft connects to Seedream 5.5 for 0-to-1 slide synthesis.";
+    readonly stepConfigNum: "02";
+    readonly stepConfigTitle: "Model Routing & Credential Vault";
+    readonly stepConfigDesc: "Fine-tune the target model ID and bind a write-only API key in DSH secure storage.";
+    readonly channelLabel: "Volcengine Ark Channel";
+    readonly channelHint: "Select the Seedream 5.5 API channel used for 0-to-1 slide image generation.";
+    readonly channelArkStandard: "Volcengine Ark Standard API (Pay-as-you-go / Endpoint)";
+    readonly channelArkStandardBadge: "Pay-as-you-go";
+    readonly channelArkStandardDesc: "Direct Ark v3 endpoint supporting default models or custom ep-... inference IDs.";
+    readonly channelArkAgentPlan: "Volcengine Ark Agent Plan";
+    readonly channelArkAgentPlanBadge: "Plan Quota";
+    readonly channelArkAgentPlanDesc: "Dedicated Ark Agent Plan endpoint using your included subscription quota.";
+    readonly channelCustom: "Custom Endpoint";
+    readonly channelCustomBadge: "Enterprise Proxy";
+    readonly channelCustomDesc: "Connect an internal gateway or Seedream-compatible OpenAI-style image proxy.";
+    readonly endpointLabel: "Active Endpoint";
+    readonly endpointCustomUnset: "Enter a custom Base URL below";
+    readonly vaultTitle: "Encrypted Credential Vault";
+    readonly vaultScopeHint: "Write-only storage · isolated per channel";
+    readonly standardModelLabel: "Model / Endpoint ID";
+    readonly standardModelHint: "Default: doubao-seedream-5-5-261028. You may also enter an Ark endpoint ID (ep-...).";
+    readonly agentPlanModelLabel: "Agent Plan Model";
+    readonly agentPlanModelHint: "Default: doubao-seedream-5.5.";
+    readonly customBaseUrlLabel: "Base URL";
+    readonly customBaseUrlHint: "Enter an http:// or https:// base URL (e.g. https://ark.example.com/api/v3). /images/generations is appended automatically.";
+    readonly customModelLabel: "Model ID";
+    readonly customModelHint: "Required when using a custom Seedream-compatible endpoint.";
+    readonly apiKeyLabel: "API Key ({ref})";
+    readonly apiKeyHint: "Stored securely in DeepSeek Harness credentials under {ref}. Never saved in config files; leave blank to keep the existing key.";
+    readonly apiKeyConfigured: "Configured";
+    readonly apiKeyConfiguredSource: "Configured ({source})";
+    readonly apiKeyUnset: "Not configured";
+    readonly apiKeyClear: "Clear saved key";
+    readonly apiKeyClearing: "Clearing…";
+    readonly apiKeyClearFailed: "Failed to clear the saved API key. Please try again.";
+    readonly apiKeyMasked: "Current key: {masked}";
+    readonly apiKeyInvalid: "API key must use printable non-whitespace ASCII characters without line breaks.";
+    readonly pipelineTitle: "Workflow Readiness";
+    readonly pipelineZeroToOneTitle: "Path A · 0→1 Slide Synthesis";
+    readonly pipelineZeroToOneDesc: "15 visual styles via slide-imagegen + optional Huawei red/white style.";
+    readonly pipelineOfflineTitle: "Path B · Image / SVG → Editable PPTX";
+    readonly pipelineOfflineBadge: "Always Ready Offline";
+    readonly invalidChannel: "Choose a valid channel preset.";
+    readonly invalidModel: "Model ID must not be empty.";
+    readonly invalidCustomBaseUrl: "Enter a valid http:// or https:// URL without embedded credentials.";
+    readonly invalidCustomModel: "Enter a non-empty model ID for the custom endpoint.";
+    readonly offlineNotice: "An API key is only needed for 0-to-1 image generation; converting uploaded images or SVGs to PPTX requires no configuration.";
+    readonly overridden: "Overridden";
+    readonly reset: "Reset to default";
+    readonly unavailable: "PPTX Craft settings are unavailable because the host plugin is not loaded.";
+    readonly readOnly: "This deployment stores settings read-only.";
+    readonly saveFailed: "Could not save settings or credentials. Review your inputs and try again.";
+    readonly save: "Save";
+    readonly saving: "Saving…";
+};
+/** Union of all locale keys in the pptxCraft namespace. */
+export type PptxCraftLocaleKey = keyof typeof en;
+/** Simplified Chinese copy. */
+export declare const zh: Record<PptxCraftLocaleKey, string>;
+/** Build the frame labels consumed by DSH `SettingsForm`. */
+export declare function formLabels(t: (key: PptxCraftLocaleKey) => string): SettingsFormLabels;
