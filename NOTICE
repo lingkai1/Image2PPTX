@@ -7,14 +7,15 @@ LICENSE for the full license text.
 Third-party code
 ----------------
 
-The directory skills/svg2pptx/vendor/ppt_master_native contains a vendored
+The directory assets/vendor-skills/svg2pptx/vendor/ppt_master_native
+inside the pptx_craft package contains a vendored
 copy of PPT Master's native SVG-to-DrawingML converter, including local
 compatibility changes. That vendored code is derived from PPT Master and
 remains available under its original MIT License; it is not relicensed under
 the Apache License, Version 2.0. See:
 
-  skills/svg2pptx/vendor/ppt_master_native/LICENSE
-  skills/svg2pptx/vendor/ppt_master_native/UPSTREAM.md
+  assets/vendor-skills/svg2pptx/vendor/ppt_master_native/LICENSE
+  assets/vendor-skills/svg2pptx/vendor/ppt_master_native/UPSTREAM.md
 
 When redistributing this repository, retain the vendored MIT license and
 upstream provenance files together with the vendored code.

@@ -314,6 +314,8 @@ describe('pptx_craft build & .tgz packaging', () => {
 
         for (const required of [
           'package/package.json',
+          'package/LICENSE',
+          'package/NOTICE',
           'package/cordis.patch.yml',
           'package/icon.svg',
           'package/README.md',
@@ -349,6 +351,9 @@ describe('pptx_craft build & .tgz packaging', () => {
           execFileSync('tar', ['-xOf', tgzPath, 'package/package.json'], { encoding: 'utf8' }),
         )
         expect(packedManifest.name).toBe('pptx_craft')
+        expect(packedManifest.license).toBe('Apache-2.0')
+        expect(packedManifest.repository.directory).toBe('pptx_craft')
+        expect(entries).toContain(`package/${packedManifest.dsh.bundle.patch.replace(/^\.\//, '')}`)
         expect(packedManifest.engines.dsh).toBe('>=0.2.2-rc.0 <0.3.0')
         expect(JSON.stringify(packedManifest)).not.toContain('workspace:')
         expect(JSON.stringify(packedManifest)).not.toContain('/Users/')

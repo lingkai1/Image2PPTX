@@ -7,7 +7,7 @@ import unittest
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skills/hw-style-imagegen/scripts/compose_prompt.py"
+SCRIPT = ROOT / "pptx_craft/assets/vendor-skills/hw-style-imagegen/scripts/compose_prompt.py"
 SPEC = importlib.util.spec_from_file_location("hw_style_prompt", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)

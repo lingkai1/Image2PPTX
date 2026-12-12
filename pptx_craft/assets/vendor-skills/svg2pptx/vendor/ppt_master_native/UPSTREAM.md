@@ -2,13 +2,10 @@
 
 This directory contains a vendored copy of PPT Master's native SVG-to-DrawingML converter. It is used at runtime by `svg2pptx` and does not require an external `ppt-master` checkout.
 
-- Repository: `/Users/lingkai/Desktop/project/github_code/ppt-master`
+- Repository: [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master)
 - Revision at sync: `2b337bec18c2cb1381fee2dfca2e6f6fed463ce6`
 - License: MIT; see `LICENSE`.
-- Refresh: `python3 scripts/sync_ppt_master_vendor.py --source /path/to/ppt-master`
-- After refresh: review the vendored diff, run
-  `python3 -m unittest discover -s tests -v` from the skill directory, and run
-  the skill-creator `quick_validate.py` check documented in `SKILL.md`.
+- Source directory: [skills/ppt-master/scripts](https://github.com/hugohe3/ppt-master/tree/2b337bec18c2cb1381fee2dfca2e6f6fed463ce6/skills/ppt-master/scripts).
 
 ## Local divergences to preserve or re-evaluate after refresh
 

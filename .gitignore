@@ -30,3 +30,5 @@ env/
 /pptx_craft/lib/
 /pptx_craft/package/
 /pptx_craft/*.tgz
+/pptx_craft/LICENSE
+/pptx_craft/NOTICE

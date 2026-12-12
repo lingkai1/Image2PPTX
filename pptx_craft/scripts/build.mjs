@@ -9,7 +9,7 @@
  */
 
 import { existsSync, realpathSync } from 'node:fs'
-import { mkdir, rm } from 'node:fs/promises'
+import { copyFile, mkdir, rm } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as esbuild from 'esbuild'
@@ -99,6 +99,11 @@ export async function build(options = {}) {
 
   await rm(libDir, { recursive: true, force: true })
   await mkdir(libDir, { recursive: true })
+
+  // npm only packs files under the plugin directory. Keep the root notices canonical.
+  for (const name of ['LICENSE', 'NOTICE']) {
+    await copyFile(resolve(packageDir, '..', name), resolve(packageDir, name))
+  }
 
   const syncedFiles = await syncSkills({
     targetDir: resolve(packageDir, 'assets/vendor-skills'),

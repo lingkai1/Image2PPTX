@@ -1,7 +1,32 @@
 {
   "name": "pptx_craft",
-  "version": "0.1.5",
-  "description": "Single-slide PPTX craft plugin for DeepSeek Harness (Seedream 5.5 general & Huawei-style slide generation + semantic SVG + native editable PPTX).",
+  "version": "0.1.6",
+  "description": "Turn screenshots, SVGs or text into editable PowerPoint slides in DeepSeek Harness. Generate slide images with Seedream 5.5.",
+  "author": "lingkai1",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/lingkai1/Image2PPTX#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lingkai1/Image2PPTX.git",
+    "directory": "pptx_craft"
+  },
+  "bugs": {
+    "url": "https://github.com/lingkai1/Image2PPTX/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "pptx",
+    "powerpoint",
+    "image-to-pptx",
+    "svg",
+    "seedream",
+    "ai-presentation"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "type": "module",
   "icon": "./icon.svg",
   "engines": {
@@ -15,6 +40,8 @@
     "client": {
       "platform": "web",
       "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-plugin-manager"
       ]
@@ -33,13 +60,18 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "LICENSE",
+    "NOTICE",
     "icon.svg",
     "README.md",
     "cordis.patch.yml",
     "locale/*.json",
     "assets/pptx-craft/**",
     "assets/vendor-skills/**",
-    "lib/**"
+    "lib/**",
+    "!**/__pycache__/**",
+    "!**/*.pyc",
+    "!**/*.pyo"
   ],
   "scripts": {
     "sync-skills": "node scripts/sync-skills.mjs",

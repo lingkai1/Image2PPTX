@@ -834,4 +834,40 @@ describe('PptxCraftSettingsController & SettingsView', () => {
       controller.dispose()
     }
   })
+
+  it('registers locale, controller, and bundle slot through Cordis ctx.effect so hot disable/re-enable cleans up cleanly', () => {
+    const env = createClientMockEnv({ useSlotsInject: true })
+    const effects: Array<() => void> = []
+    env.ctx.effect = vi.fn((fn: () => (() => void) | void) => {
+      const teardown = fn()
+      if (typeof teardown === 'function') effects.push(teardown)
+      return () => {
+        if (typeof teardown === 'function') teardown()
+      }
+    })
+
+    // Cordis v4 ignores apply(ctx) return value and disposes via ctx.effect callbacks
+    clientEntry.apply(env.ctx)
+    expect(env.ctx.effect).toHaveBeenCalledTimes(3)
+    expect(env.localeRegistrations).toHaveLength(1)
+    expect(env.slotRegistrations).toHaveLength(1)
+    expect(env.scopeHolder.listenerCount()).toBeGreaterThan(0)
+
+    // Simulate Cordis fiber teardown on hot disable
+    while (effects.length > 0) effects.pop()?.()
+    expect(env.localeRegistrations[0]?.disposed).toBe(true)
+    expect(env.slotRegistrations[0]?.disposed).toBe(true)
+    expect(env.scopeHolder.listenerCount()).toBe(0)
+    expect(env.remoteListenerCount('credentials/reference-updated')).toBe(0)
+    expect(env.ctxListenerCount('connection/reset')).toBe(0)
+
+    // Simulate Cordis hot re-mount on re-enable
+    clientEntry.apply(env.ctx)
+    expect(env.localeRegistrations).toHaveLength(2)
+    expect(env.localeRegistrations[1]?.disposed).toBe(false)
+    expect(env.slotRegistrations).toHaveLength(2)
+    expect(env.slotRegistrations[1]?.disposed).toBe(false)
+
+    while (effects.length > 0) effects.pop()?.()
+  })
 })

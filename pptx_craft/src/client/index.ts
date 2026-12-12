@@ -42,13 +42,26 @@ export const inject = ['slots', 'locale', 'remote', 'remote.credentials', 'confi
 /** Client Cordis plugin entrypoint registering locales, settings controller, and `plugins.bundle.config` slot. */
 export function apply(ctx: ClientContext): () => void {
   const disposers: Array<() => void> = []
+  const registerEffect = (fn: () => (() => void) | void): void => {
+    if (typeof ctx.effect === 'function') {
+      const stop = ctx.effect(() => fn())
+      if (typeof stop === 'function') {
+        disposers.push(stop)
+      }
+      return
+    }
+    const dispose = fn()
+    if (typeof dispose === 'function') {
+      disposers.push(dispose)
+    }
+  }
 
   try {
-    disposers.push(ctx.locale.register(NS, { zh, en }))
+    registerEffect(() => ctx.locale.register(NS, { zh, en }))
 
     const scope = ctx.configForms.get<PptxCraftConfigValues>(HOST_SETTINGS_NS)
     const controller = new PptxCraftSettingsController(scope, ctx)
-    disposers.push(() => {
+    registerEffect(() => () => {
       controller.dispose()
     })
 
@@ -63,11 +76,11 @@ export function apply(ctx: ClientContext): () => void {
         SettingsView,
       )
 
-    const disposeSlot =
+    registerEffect(() =>
       typeof ctx.slots.inject === 'function'
         ? ctx.slots.inject('plugins.bundle.config', registerBundleSlot)
-        : registerBundleSlot()
-    disposers.push(disposeSlot)
+        : registerBundleSlot(),
+    )
   } catch (error) {
     while (disposers.length > 0) {
       disposers.pop()?.()

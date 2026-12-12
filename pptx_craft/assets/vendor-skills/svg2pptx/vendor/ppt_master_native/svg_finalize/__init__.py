@@ -1,5 +1,5 @@
 # VENDORED FROM PPT MASTER — do not edit without recording the divergence.
-# Upstream: /Users/lingkai/Desktop/project/github_code/ppt-master/skills/ppt-master/scripts/svg_finalize/__init__.py
+# Upstream: https://github.com/hugohe3/ppt-master/blob/2b337bec18c2cb1381fee2dfca2e6f6fed463ce6/skills/ppt-master/scripts/svg_finalize/__init__.py
 # Upstream revision at sync: 2b337bec18c2cb1381fee2dfca2e6f6fed463ce6
 # Refresh with: python3 scripts/sync_ppt_master_vendor.py --source /path/to/ppt-master
 
