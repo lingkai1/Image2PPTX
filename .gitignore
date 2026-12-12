@@ -15,6 +15,7 @@ venv/
 env/
 
 # Conversion artifacts produced by the svg2pptx skill (per-run outputs)
+/output/
 *.pptx
 *.pptx.trace
 *--keep-work/
