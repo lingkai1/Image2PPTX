@@ -1,4 +1,0 @@
-interface:
-  display_name: "Huawei Style ImageGen"
-  short_description: "生成克制、专业且适合企业汇报的华为红白风格演示页面图片"
-  default_prompt: "使用 $hw-style-imagegen 将以下内容生成一张华为红白风格的 16:9 演示页面图片。"

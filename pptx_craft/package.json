@@ -1,0 +1,68 @@
+{
+  "name": "pptx_craft",
+  "version": "0.1.2",
+  "description": "Single-slide PPTX craft plugin for DeepSeek Harness (Seedream 5.5 general & Huawei-style slide generation + semantic SVG + native editable PPTX).",
+  "type": "module",
+  "icon": "./icon.svg",
+  "engines": {
+    "dsh": ">=0.2.2-rc.0 <0.3.0",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "assets/pptx-craft/**",
+    "assets/vendor-skills/**",
+    "lib/**"
+  ],
+  "scripts": {
+    "sync-skills": "node scripts/sync-skills.mjs",
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.1.0 <5.0.0",
+    "@deepseek-ai/schemastery": ">=3.19.0 <4.0.0",
+    "@deepseek-ai/dsh-skill": ">=0.2.2-rc.0 <0.3.0",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.0 <0.3.0",
+    "@deepseek-ai/dsh-fs": ">=0.2.2-rc.0 <0.3.0",
+    "@deepseek-ai/dsh-credentials": ">=0.2.2-rc.0 <0.3.0",
+    "@deepseek-ai/dsh-error": ">=0.2.2-rc.0 <0.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "esbuild": "^0.25.0",
+    "react": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

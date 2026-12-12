@@ -1,4 +1,0 @@
-interface:
-  display_name: "OpenAI Compatible ImageGen"
-  short_description: "Generate images through any OpenAI-compatible image API."
-  default_prompt: "Generate a high-quality image using my configured OpenAI-compatible provider."
