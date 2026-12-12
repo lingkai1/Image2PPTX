@@ -2,6 +2,7 @@
 
 <p align="center"><strong>把一张截图，变成能改字、换色、移动图形的 PowerPoint。</strong></p>
 <p align="center">
+  <a href="#效果展示">效果展示</a>　·　
   <a href="#快速开始">快速开始</a>　·　
   <a href="#本地体验">本地体验</a>　·　
   <a href="#生图配置">生图配置</a>　·　
@@ -19,6 +20,29 @@ PPTX Craft 是一个 [DeepSeek Harness（DSH）插件](pptx_craft/README.md)。�
 这两张预览都由实际的 PPTX 文件渲染。左图的 [SVG 源文件](assets/readme/summit.svg) 转换后有 **3 个文本框和 5 个图形**。右图只改了标题和太阳的位置、颜色，山形和日期保持原样。整个修改过程无需重新生图。
 
 [用这个示例试一次转换 ↓](#本地体验)
+
+## 效果展示
+
+以下 16:9 幻灯片均由 `/pptx-craft` 在 DeepSeek Harness 中端到端生成（自然语言描述 → `slide-imagegen` / `hw-style-imagegen` 编写提示词 → Seedream 5.5 渲染 → 自动目检，零人工后期），覆盖技术架构、数据洞察、学术图解与产品发布等多种视觉风格。
+
+| 现代中性科技风 · 四层参考架构 | 工业蓝图极客风 · 嵌套式数据底座 |
+| :---: | :---: |
+| ![企业级 AI Agent 平台四层参考架构](assets/readme/showcase/agent-platform-arch.webp) | ![实时流批一体 Lakehouse 数据底座架构](assets/readme/showcase/lakehouse-blueprint.webp) |
+| **Nature 学术期刊风 · 机制图解** | **经济学人数据新闻风 · 商业盈利洞察** |
+| ![企业级知识图谱与向量混合检索 GraphRAG 架构](assets/readme/showcase/graphrag-nature.webp) | ![新茶饮与现制咖啡下沉市场盈利洞察](assets/readme/showcase/economist-insight.webp) |
+| **麦肯锡咨询编辑风 · 瀑布图拆解** | **Linear 暗黑科技风 · 云边端闭环架构** |
+| ![跨境电商海外仓履约成本瀑布拆解洞察](assets/readme/showcase/fulfillment-waterfall.webp) | ![云边端协同工业视觉质检架构](assets/readme/showcase/edge-vision-dark.webp) |
+
+<details>
+<summary>展开查看更多风格（全英文暗黑架构、日系纸感、小米发布会风、华为红白风）</summary>
+
+| 全英文暗黑风 · 跨区域双活架构 | 日系极简纸感风 · 流式语音管道 |
+| :---: | :---: |
+| ![Global Active-Active SaaS Architecture](assets/readme/showcase/global-saas-en.webp) | ![实时多模态语音对话 Agent 超低延迟流式架构](assets/readme/showcase/voice-agent-jp.webp) |
+| **发布会暗黑大字风 · 营销参数墙** | **华为红白企业风 · 按需切换** |
+| ![全域端到端智驾平台发布会参数页](assets/readme/showcase/xiaomi-launch-dark.webp) | ![分布式云原生向量数据库核心架构](assets/readme/showcase/huawei-vectordb.webp) |
+
+</details>
 
 ## 快速开始
 
@@ -78,13 +102,18 @@ DSH 默认将成品写入工作区根目录，也可指定路径。转换记录 
 
 只有生成或修改图片时才需要这一步。在 DSH 的 **插件 → pptx_craft** 中选择渠道并保存对应密钥。密钥由 DSH 凭据服务管理。
 
-| 生图渠道 | 模型或配置 | 凭据名称 |
+| 生图渠道 | 默认端点与模型 | 凭据名称 |
 | --- | --- | --- |
-| 火山方舟标准 API（默认） | Seedream 5.5，支持指定接入点 ID | `ARK_API_KEY` |
-| 火山方舟 Agent Plan | Seedream 5.5 | `ARK_AGENT_API_KEY` |
-| 自定义兼容服务 | 填写兼容 Seedream 的服务地址和模型 ID | `PPTX_CRAFT_API_KEY` |
+| 火山方舟标准 API（默认） | `ark.cn-beijing.volces.com/api/v3` · `doubao-seedream-5-5-261028`（支持 `ep-...`） | `ARK_API_KEY` |
+| 火山方舟 Agent Plan | `ark.cn-beijing.volces.com/api/plan/v3` · `doubao-seedream-5.5` | `ARK_AGENT_API_KEY` |
+| 自定义兼容服务 | 自定义 Base URL + 模型 ID（自动补全 `/images/generations`） | `PPTX_CRAFT_API_KEY` |
 
-[查看渠道地址与默认模型 ID](pptx_craft/README.md#channel-configuration-seedream-55)
+<details>
+<summary>预览 DSH 插件配置界面</summary>
+
+![PPTX Craft DSH 插件配置控制台](assets/readme/showcase/dsh-settings-console.webp)
+
+</details>
 
 **运行环境**　DSH `>=0.2.2-rc.0 <0.3.0`，Node.js 20+。生成图片或识别截图需要宿主支持看图。转换时优先使用 DSH 提供的 Python，使用系统 Python 时请参考[本地体验](#本地体验)。
 
@@ -106,8 +135,13 @@ DSH 默认将成品写入工作区根目录，也可指定路径。转换记录 
 
 </details>
 
-> [!IMPORTANT]
-> **源码构建限制**　当前 [构建脚本](pptx_craft/scripts/build.mjs) 会先清空 `lib/`，再从相对 `pptx_craft/` 的 `../../skills/` [同步子技能](pptx_craft/scripts/sync-skills.mjs)，覆盖 `assets/vendor-skills/`。该源目录位于仓库之外。仅克隆本仓库时，内置脚本可用于上述转换示例，但构建、打包和打包测试仍需额外的技能源目录。
+克隆本仓库后即可独立完成类型检查、单元测试、构建与打包：
+
+```bash
+pnpm --dir pptx_craft install
+pnpm --dir pptx_craft run typecheck && pnpm --dir pptx_craft test
+pnpm --dir pptx_craft run build && npm pack --pack-destination pptx_craft ./pptx_craft
+```
 
 ## 许可证与第三方代码
 
