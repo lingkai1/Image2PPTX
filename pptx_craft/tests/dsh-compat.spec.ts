@@ -18,7 +18,9 @@ import { inject as hostInject, name as hostName } from '../src/index.ts'
 import { SKILL_NAME } from '../src/skill-provider.ts'
 
 const PKG_DIR = resolve(import.meta.dirname, '..')
-const REPO_SKILLS_DIR = resolve(PKG_DIR, '../../skills')
+const REPO_SKILLS_DIR = existsSync(resolve(PKG_DIR, '../../skills'))
+  ? resolve(PKG_DIR, '../../skills')
+  : resolve(PKG_DIR, 'assets/vendor-skills')
 
 // Exact DSH naming contracts
 const PACKAGE_NAME_RE = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/

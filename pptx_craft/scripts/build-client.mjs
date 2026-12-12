@@ -153,8 +153,29 @@ export async function buildClientBundle(options = {}) {
               filePath: args.path,
             })
             stylesheets.set(compiled.relPath, compiled.cssText)
+            const tagId = `${packageId}/${compiled.relPath}`
+            const cssInjector = [
+              `const __css = ${JSON.stringify(compiled.cssText)};`,
+              `const __tagId = ${JSON.stringify(tagId)};`,
+              `const __pkgId = ${JSON.stringify(packageId)};`,
+              `const __relPath = ${JSON.stringify(compiled.relPath)};`,
+              `if (typeof document !== 'undefined' && document.head) {`,
+              `  const __managed = document.querySelector('style[data-plugin=' + JSON.stringify(__pkgId) + '][data-path=' + JSON.stringify(__relPath) + ']');`,
+              `  if (!__managed) {`,
+              `    let __tag = document.querySelector('style[data-plugin-css=' + JSON.stringify(__tagId) + ']');`,
+              `    if (!__tag) {`,
+              `      __tag = document.createElement('style');`,
+              `      __tag.dataset.plugin = __pkgId;`,
+              `      __tag.dataset.pluginCss = __tagId;`,
+              `      document.head.appendChild(__tag);`,
+              `    }`,
+              `    if (__tag.textContent !== __css) __tag.textContent = __css;`,
+              `  }`,
+              `}`,
+              `export default ${JSON.stringify(compiled.classMap)};`,
+            ].join('\n')
             return {
-              contents: `export default ${JSON.stringify(compiled.classMap)};`,
+              contents: cssInjector,
               loader: 'js',
             }
           })

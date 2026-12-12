@@ -783,4 +783,55 @@ describe('PptxCraftSettingsController & SettingsView', () => {
       dispose()
     }
   })
+
+  it('renders 3-card radio channel selector, live readiness status pill, and active endpoint preview', async () => {
+    const env = createClientMockEnv({
+      initialCredentials: {
+        ARK_API_KEY: { configured: false, writable: true },
+        ARK_AGENT_API_KEY: { configured: true, writable: true, source: 'file', masked: 'ark-****78c' },
+      },
+    })
+    const controller = new PptxCraftSettingsController(env.scopeHolder.scope, env.ctx)
+    try {
+      await vi.waitFor(() => expect(controller.getSnapshot().credential.loading).toBe(false))
+
+      const selectChannelSpy = vi.fn((mode) => {
+        controller.selectChannel(mode)
+      })
+
+      // Unconfigured standard channel shows pending readiness and 3 radio cards
+      const stdNodes = renderSettingsTree(controller.getSnapshot(), { selectChannel: selectChannelSpy })
+      const radios = stdNodes.filter((n) => n.props?.role === 'radio')
+      expect(radios).toHaveLength(3)
+      expect(radios[0]?.props['aria-checked']).toBe(true)
+      expect(radios[1]?.props['aria-checked']).toBe(false)
+      expect(stdNodes.some((n) => n.props?.children === en.statusNeedsKey)).toBe(true)
+      expect(
+        stdNodes.some(
+          (n) =>
+            typeof n.props?.children === 'string' &&
+            n.props.children.includes('ark.cn-beijing.volces.com/api/v3/images/generations'),
+        ),
+      ).toBe(true)
+
+      // Clicking Agent Plan card switches channel & updates readiness pill + endpoint preview
+      radios[1]!.props.onClick()
+      expect(selectChannelSpy).toHaveBeenCalledWith('ark-agent-plan')
+      await vi.waitFor(() => expect(controller.getSnapshot().credential.loading).toBe(false))
+
+      const agentNodes = renderSettingsTree(controller.getSnapshot(), { selectChannel: selectChannelSpy })
+      const agentRadios = agentNodes.filter((n) => n.props?.role === 'radio')
+      expect(agentRadios[1]?.props['aria-checked']).toBe(true)
+      expect(agentNodes.some((n) => n.props?.children === en.statusReady)).toBe(true)
+      expect(
+        agentNodes.some(
+          (n) =>
+            typeof n.props?.children === 'string' &&
+            n.props.children.includes('ark.cn-beijing.volces.com/api/plan/v3/images/generations'),
+        ),
+      ).toBe(true)
+    } finally {
+      controller.dispose()
+    }
+  })
 })

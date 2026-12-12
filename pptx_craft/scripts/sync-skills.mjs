@@ -72,11 +72,18 @@ async function collectRelativeFiles(rootDir, currentDir, out) {
 export async function syncSkills(options = {}) {
   const scriptDir = dirname(fileURLToPath(import.meta.url))
   const packageDir = resolve(scriptDir, '..')
-  const sourceSkillsDir = resolve(
-    options.sourceSkillsDir ?? resolve(packageDir, '../../skills'),
-  )
   const targetDir = resolve(
     options.targetDir ?? resolve(packageDir, 'assets/vendor-skills'),
+  )
+  const defaultExternalSkillsDir = resolve(packageDir, '../../skills')
+  const defaultExternalStat = options.sourceSkillsDir
+    ? undefined
+    : await stat(defaultExternalSkillsDir).catch(() => undefined)
+  const sourceSkillsDir = resolve(
+    options.sourceSkillsDir ??
+      (defaultExternalStat?.isDirectory()
+        ? defaultExternalSkillsDir
+        : resolve(packageDir, 'assets/vendor-skills')),
   )
 
   const srcStat = await stat(sourceSkillsDir).catch(() => undefined)
@@ -100,23 +107,25 @@ export async function syncSkills(options = {}) {
     }
   }
 
-  await rm(targetDir, { recursive: true, force: true })
-  await mkdir(targetDir, { recursive: true })
+  if (sourceSkillsDir !== targetDir) {
+    await rm(targetDir, { recursive: true, force: true })
+    await mkdir(targetDir, { recursive: true })
 
-  for (const rel of FILE_ASSETS) {
-    const srcFile = join(sourceSkillsDir, rel)
-    const dstFile = join(targetDir, rel)
-    await mkdir(dirname(dstFile), { recursive: true })
-    await cp(srcFile, dstFile)
-  }
+    for (const rel of FILE_ASSETS) {
+      const srcFile = join(sourceSkillsDir, rel)
+      const dstFile = join(targetDir, rel)
+      await mkdir(dirname(dstFile), { recursive: true })
+      await cp(srcFile, dstFile)
+    }
 
-  for (const rel of DIR_ASSETS) {
-    const srcSubdir = join(sourceSkillsDir, rel)
-    const dstSubdir = join(targetDir, rel)
-    await cp(srcSubdir, dstSubdir, {
-      recursive: true,
-      filter: (src) => shouldCopyEntry(src),
-    })
+    for (const rel of DIR_ASSETS) {
+      const srcSubdir = join(sourceSkillsDir, rel)
+      const dstSubdir = join(targetDir, rel)
+      await cp(srcSubdir, dstSubdir, {
+        recursive: true,
+        filter: (src) => shouldCopyEntry(src),
+      })
+    }
   }
 
   /** @type {string[]} */

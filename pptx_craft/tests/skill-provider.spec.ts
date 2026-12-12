@@ -6,12 +6,16 @@ import { join, resolve } from 'node:path'
 import { syncSkills } from '../scripts/sync-skills.mjs'
 import { registerPptxCraftSkill, SKILL_NAME, SUB_SKILL_NAMES } from '../src/skill-provider.ts'
 
+const SOURCE_SKILLS_DIR = existsSync(resolve(import.meta.dirname, '../../../skills'))
+  ? resolve(import.meta.dirname, '../../../skills')
+  : resolve(import.meta.dirname, '../assets/vendor-skills')
+
 describe('syncSkills', () => {
   it('copies required assets and SKILL.md files from all four source skills including vendored converter license', async () => {
     const tempDir = await mkdtemp(join(tmpdir(), 'pptx-craft-sync-'))
     try {
       const copied = await syncSkills({
-        sourceSkillsDir: resolve(import.meta.dirname, '../../../skills'),
+        sourceSkillsDir: SOURCE_SKILLS_DIR,
         targetDir: tempDir,
       })
       expect(copied.length).toBeGreaterThan(10)
@@ -51,7 +55,7 @@ describe('registerPptxCraftSkill', () => {
         join(tempAssets, 'pptx-craft/SKILL.md'),
       )
       await syncSkills({
-        sourceSkillsDir: resolve(import.meta.dirname, '../../../skills'),
+        sourceSkillsDir: SOURCE_SKILLS_DIR,
         targetDir: join(tempAssets, 'vendor-skills'),
       })
 
