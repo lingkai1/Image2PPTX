@@ -1,6 +1,6 @@
 <h1 align="center"><img src="assets/readme/hero.webp" width="100%" alt="PPTX Craft · 从图片到可编辑的 PowerPoint" /></h1>
 
-<p align="center"><strong>把一张截图，变成能改字、换色、移动图形的 PowerPoint。</strong></p>
+<p align="center"><strong>用一段文案从零生成可编辑的 PPTX，也能把截图或 SVG 转成 PowerPoint。</strong></p>
 <p align="center">
   <strong><a href="https://github.com/lingkai1/Image2PPTX/releases/download/v0.1.7/pptx_craft-0.1.7.tgz">下载 PPTX Craft v0.1.7 · DSH 安装包（.tgz）</a></strong>　·　
   <a href="https://github.com/lingkai1/Image2PPTX/releases/latest">版本说明与校验文件</a>
@@ -13,7 +13,10 @@
   <a href="#开发与打包">开发与打包</a>
 </p>
 
-PPTX Craft 是一个 [DeepSeek Harness（DSH）插件](pptx_craft/README.md)。给它一张截图、一份 SVG 或一段文案，就能制作一页 16:9 幻灯片。**已有图片或 SVG 可以直接转换，无需生图密钥。**
+PPTX Craft 是一款 [DeepSeek Harness（DSH）插件](pptx_craft/README.md)。在会话里输入 `/pptx-craft`，可以用两种方式制作一页可编辑的 PowerPoint。
+
+- **从零生成 PPTX（0 → 1）**　给出主题、要点或文案，无需上传图片。插件先生成一张 16:9 幻灯片效果图，再将版面重建为 SVG，最后导出可编辑的 `.pptx`。也可以指定只输出 PNG。开始前请先[配置生图 API Key](#生图配置)。
+- **图片或 SVG 转 PPTX**　上传截图、PNG 或 JPEG，插件会将图中的文字、形状和连接线重建为可单独编辑的 PowerPoint 对象。已有 SVG 可以直接转成 `.pptx`。两种转换都**无需生图密钥**。
 
 ## 一张封面，两场活动
 
@@ -27,7 +30,7 @@ PPTX Craft 是一个 [DeepSeek Harness（DSH）插件](pptx_craft/README.md)。�
 
 ## 效果展示
 
-以下 16:9 幻灯片均由 `/pptx-craft` 在 DeepSeek Harness 中端到端生成（自然语言描述 → `slide-imagegen` / `hw-style-imagegen` 编写提示词 → Seedream 5.5 渲染 → 自动目检，零人工后期），覆盖技术架构、数据洞察、学术图解与产品发布等多种视觉风格。
+以下是 `/pptx-craft` 从零生成的 16:9 效果图。插件根据需求编写提示词，调用 Seedream 5.5 生成图片并自动检查画面。说「做一页 PPT」时，插件还会将效果图重建为可编辑的 PPTX。
 
 | 现代中性科技风 · 四层参考架构 | 工业蓝图极客风 · 嵌套式数据底座 |
 | :---: | :---: |
@@ -56,7 +59,13 @@ PPTX Craft 是一个 [DeepSeek Harness（DSH）插件](pptx_craft/README.md)。�
 
 v0.1.7 更新了安装说明，已安装 v0.1.6 的用户可继续使用。如从 v0.1.5 升级，请先卸载旧版，安装后重启一次 DSH。
 
-在已启用 `pptx_craft` 的 DSH 中，附上文件或提供工作区路径，然后输入下面任意一条指令。也可以直接用自然语言描述需求。
+在 DSH 会话里直接描述需求即可。转换已有文件时，请附上文件或提供工作区路径。
+
+**从零生成可编辑 PPTX**　·　[需要生图配置](#生图配置)
+
+```text
+/pptx-craft 从零做一页可编辑的订单流程 PPTX，展示创建、支付和发货，标出支付失败后的重试路径。
+```
 
 **截图 → 可编辑 PPTX**
 
@@ -68,12 +77,6 @@ v0.1.7 更新了安装说明，已安装 v0.1.6 的用户可继续使用。如�
 
 ```text
 /pptx-craft 将 summit.svg 转成 summit.pptx，让标题和太阳可以单独编辑。
-```
-
-**文案 → 单页 PPTX**　·　[需要生图配置](#生图配置)
-
-```text
-/pptx-craft 做一页订单流程图，展示创建、支付和发货，标出支付失败后的重试路径。
 ```
 
 **文案 → PNG**　·　[需要生图配置](#生图配置)
@@ -110,7 +113,9 @@ DSH 默认将成品写入工作区根目录，也可指定路径。转换记录 
 
 ## 生图配置
 
-只有生成或修改图片时才需要这一步。进入 **插件 → PPTX Craft**，在「01 生图引擎通道」选择渠道，在「02 模型路由与凭据保险箱」的 **API Key** 输入框填写密钥，点击「保存」。如果显示「已配置」，留空即可保留原密钥。
+从文案生成 PPTX 或 PNG 时，插件会调用生图服务。首次生图或改图前，请先配置密钥。仅转换已有图片或 SVG 时可以跳过这一步。
+
+进入 **插件 → PPTX Craft**，在「01 生图引擎通道」选择渠道，在「02 模型路由与凭据保险箱」的 **API Key** 输入框填写密钥，点击「保存」。如果显示「已配置」，留空即可保留原密钥。
 
 ![DSH 中的 PPTX Craft 配置页。选择生图渠道，在下方蓝框内填写 API Key，点击左下角的保存按钮。](assets/readme/showcase/dsh-api-key-v0.1.7.png)
 
