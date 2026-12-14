@@ -1,6 +1,6 @@
 {
   "name": "pptx_craft",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Turn screenshots, SVGs or text into editable PowerPoint slides in DeepSeek Harness. Generate slide images with Seedream 5.5.",
   "author": "lingkai1",
   "license": "Apache-2.0",

@@ -2,6 +2,10 @@
 
 <p align="center"><strong>把一张截图，变成能改字、换色、移动图形的 PowerPoint。</strong></p>
 <p align="center">
+  <strong><a href="https://github.com/lingkai1/Image2PPTX/releases/download/v0.1.7/pptx_craft-0.1.7.tgz">下载 PPTX Craft v0.1.7 · DSH 安装包（.tgz）</a></strong>　·　
+  <a href="https://github.com/lingkai1/Image2PPTX/releases/latest">版本说明与校验文件</a>
+</p>
+<p align="center">
   <a href="#效果展示">效果展示</a>　·　
   <a href="#快速开始">快速开始</a>　·　
   <a href="#本地体验">本地体验</a>　·　
@@ -46,9 +50,11 @@ PPTX Craft 是一个 [DeepSeek Harness（DSH）插件](pptx_craft/README.md)。�
 
 ## 快速开始
 
-在 DeepSeek Harness 的 **插件 → 添加插件** 中选择本地安装包，导入 [GitHub Releases](https://github.com/lingkai1/Image2PPTX/releases/latest) 中的 `pptx_craft-*.tgz`。请下载带版本号的插件包，源码压缩包不包含编译后的入口文件。
+1. [下载 pptx_craft-0.1.7.tgz](https://github.com/lingkai1/Image2PPTX/releases/download/v0.1.7/pptx_craft-0.1.7.tgz)。安装包已编译好，保留 `.tgz` 文件即可，无需解压或下载源码。
+2. 在 DeepSeek Harness 打开 **插件 → 添加插件**，将下载文件的完整路径粘贴到 **包名或地址** 输入框，点击 **安装**。在 macOS 的访达中，选中文件后按 `⌥⌘C` 可复制路径。
+3. 点击 **立即启用**，打开 **PPTX Craft（单页 PPT 制作）**。看到「生图引擎通道」和「模型路由与凭据保险箱」就可以开始使用了。
 
-如果你用的是 v0.1.5，升级后请重启一次 DSH。打开 **插件 → PPTX Craft（单页 PPT 制作）**，确认页面显示「生图引擎通道」和「模型路由与凭据保险箱」。
+v0.1.7 更新了安装说明，已安装 v0.1.6 的用户可继续使用。如从 v0.1.5 升级，请先卸载旧版，安装后重启一次 DSH。
 
 在已启用 `pptx_craft` 的 DSH 中，附上文件或提供工作区路径，然后输入下面任意一条指令。也可以直接用自然语言描述需求。
 
