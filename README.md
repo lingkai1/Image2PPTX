@@ -112,6 +112,8 @@ DSH 默认将成品写入工作区根目录，也可指定路径。转换记录 
 
 只有生成或修改图片时才需要这一步。进入 **插件 → PPTX Craft**，在「01 生图引擎通道」选择渠道，在「02 模型路由与凭据保险箱」的 **API Key** 输入框填写密钥，点击「保存」。如果显示「已配置」，留空即可保留原密钥。
 
+![DSH 中的 PPTX Craft 配置页。选择生图渠道，在下方蓝框内填写 API Key，点击左下角的保存按钮。](assets/readme/showcase/dsh-api-key-v0.1.7.png)
+
 生图时插件会向所选服务发送提示词，改图时还会发送参考图片。请使用可信端点，并确认相关内容可以发给该服务。插件通过 DSH 凭据服务读取密钥，无需在会话中粘贴。
 
 | 生图渠道 | 默认端点与模型 | 凭据名称 |
@@ -119,13 +121,6 @@ DSH 默认将成品写入工作区根目录，也可指定路径。转换记录 
 | 火山方舟标准 API（默认） | `ark.cn-beijing.volces.com/api/v3` · `doubao-seedream-5-5-261028`（支持 `ep-...`） | `ARK_API_KEY` |
 | 火山方舟 Agent Plan | `ark.cn-beijing.volces.com/api/plan/v3` · `doubao-seedream-5.5` | `ARK_AGENT_API_KEY` |
 | 自定义兼容服务 | 自定义 Base URL + 模型 ID（自动补全 `/images/generations`） | `PPTX_CRAFT_API_KEY` |
-
-<details>
-<summary>预览 DSH 插件配置界面</summary>
-
-![PPTX Craft DSH 插件配置控制台](assets/readme/showcase/dsh-settings-console.webp)
-
-</details>
 
 **运行环境**　DSH `>=0.2.2-rc.0 <0.3.0`，Node.js 20+。生成图片或识别截图需要宿主支持看图。转换时优先使用 DSH 提供的 Python，使用系统 Python 时请参考[本地体验](#本地体验)。
 
