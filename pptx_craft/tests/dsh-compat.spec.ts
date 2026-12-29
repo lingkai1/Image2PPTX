@@ -11,6 +11,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { satisfies } from 'semver'
 import { syncSkills } from '../scripts/sync-skills.mjs'
 import { BUNDLE_PACKAGE_NAME, HOST_SETTINGS_NS } from '../src/client/controller.ts'
 import { GENERATE_IMAGE_TOOL_NAME } from '../src/image-tool.ts'
@@ -210,6 +211,27 @@ function verifyVendorSkillScripts(
 }
 
 describe('DSH naming, manifest, and bundle compatibility', () => {
+  it.each([
+    ['0.2.1-rc.5', false],
+    ['0.2.2-rc.0', true],
+    ['0.2.2-rc.5', true],
+    ['0.3.0-rc.5', true],
+    ['0.4.0-alpha.3', false],
+    ['0.4.0-rc.1', true],
+    ['0.4.0', true],
+    ['0.5.0-rc.1', false],
+    ['0.5.0', false],
+  ] as const)('checks the plugin and peer ranges against DSH %s', (version, supported) => {
+    const pkg = JSON.parse(readFileSync(join(PKG_DIR, 'package.json'), 'utf8'))
+    // DSH includes prereleases in its engine check. npm uses standard semver for peers.
+    expect(satisfies(version, pkg.engines.dsh, { includePrerelease: true })).toBe(supported)
+    for (const peer of ['skill', 'tools', 'fs', 'credentials', 'error']) {
+      const name = `@deepseek-ai/dsh-${peer}`
+      expect(pkg.peerDependencies[name], name).toBe(pkg.engines.dsh)
+      expect(satisfies(version, pkg.peerDependencies[name]), name).toBe(supported)
+    }
+  })
+
   it('satisfies DSH PACKAGE_NAME, SKILL_NAME, cordis.patch.yml, and dsh.bundle.patch contracts', () => {
     const pkg = JSON.parse(readFileSync(join(PKG_DIR, 'package.json'), 'utf8'))
 
@@ -225,7 +247,6 @@ describe('DSH naming, manifest, and bundle compatibility', () => {
     expect(HOST_SETTINGS_NS).toBe(SKILL_NAME)
 
     expect(pkg.type).toBe('module')
-    expect(pkg.engines?.dsh).toBe('>=0.2.2-rc.0 <0.3.0')
 
     // Guard against importing 0.2.3-only exports from dsh-error / dsh-credentials that break DSH 0.2.2-rc.5
     ensureBuiltHostArtifacts()

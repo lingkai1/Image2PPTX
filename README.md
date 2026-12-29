@@ -2,7 +2,7 @@
 
 <p align="center"><strong>用一段文案从零生成可编辑的 PPTX，也能把截图或 SVG 转成 PowerPoint。</strong></p>
 <p align="center">
-  <strong><a href="https://github.com/lingkai1/Image2PPTX/releases/download/v0.1.7/pptx_craft-0.1.7.tgz">下载 PPTX Craft v0.1.7 · DSH 安装包（.tgz）</a></strong>　·　
+  <strong><a href="https://github.com/lingkai1/Image2PPTX/releases/download/v0.1.8/pptx_craft-0.1.8.tgz">下载 PPTX Craft v0.1.8 · DSH 安装包（.tgz）</a></strong>　·　
   <a href="https://github.com/lingkai1/Image2PPTX/releases/latest">版本说明与校验文件</a>
 </p>
 <p align="center">
@@ -53,11 +53,13 @@ PPTX Craft 是一款 [DeepSeek Harness（DSH）插件](pptx_craft/README.md)。�
 
 ## 快速开始
 
-1. [下载 pptx_craft-0.1.7.tgz](https://github.com/lingkai1/Image2PPTX/releases/download/v0.1.7/pptx_craft-0.1.7.tgz)。安装包已编译好，保留 `.tgz` 文件即可，无需解压或下载源码。
+**v0.1.8 修复了 DSH 0.4.0-rc.1 拒绝安装旧包的问题。** 如果 v0.1.7 安装失败，直接换用新包即可，无需设置版本豁免。若「已安装」列表中仍有旧版，请先卸载旧版。
+
+1. [下载 pptx_craft-0.1.8.tgz](https://github.com/lingkai1/Image2PPTX/releases/download/v0.1.8/pptx_craft-0.1.8.tgz)。安装包已编译好，保留 `.tgz` 文件即可，无需解压或下载源码。
 2. 在 DeepSeek Harness 打开 **插件 → 添加插件**，将下载文件的完整路径粘贴到 **包名或地址** 输入框，点击 **安装**。在 macOS 的访达中，选中文件后按 `⌥⌘C` 可复制路径。
 3. 点击 **立即启用**，打开 **PPTX Craft（单页 PPT 制作）**。看到「生图引擎通道」和「模型路由与凭据保险箱」就可以开始使用了。
 
-v0.1.7 更新了安装说明，已安装 v0.1.6 的用户可继续使用。如从 v0.1.5 升级，请先卸载旧版，安装后重启一次 DSH。
+如从 v0.1.5 升级，安装后请重启一次 DSH。
 
 在 DSH 会话里直接描述需求即可。转换已有文件时，请附上文件或提供工作区路径。
 
@@ -127,7 +129,7 @@ DSH 默认将成品写入工作区根目录，也可指定路径。转换记录 
 | 火山方舟 Agent Plan | `ark.cn-beijing.volces.com/api/plan/v3` · `doubao-seedream-5.5` | `ARK_AGENT_API_KEY` |
 | 自定义兼容服务 | 自定义 Base URL + 模型 ID（自动补全 `/images/generations`） | `PPTX_CRAFT_API_KEY` |
 
-**运行环境**　DSH `>=0.2.2-rc.0 <0.3.0`，Node.js 20+。生成图片或识别截图需要宿主支持看图。转换时优先使用 DSH 提供的 Python，使用系统 Python 时请参考[本地体验](#本地体验)。
+**运行环境**　支持 DSH `^0.2.2-rc.0 || ^0.3.0-rc.0 || ^0.4.0-rc.1`。插件要求 Node.js 20+，使用 DSH CLI 时还需满足对应版本的 Node.js 要求。生成图片或识别截图需要宿主支持看图。转换时优先使用 DSH 提供的 Python，使用系统 Python 时请参考[本地体验](#本地体验)。
 
 ## 开发与打包
 
